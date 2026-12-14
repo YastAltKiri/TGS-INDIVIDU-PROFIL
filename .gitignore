@@ -1,0 +1,14 @@
+# Aset referensi berlisensi (Vecteezy) & file desain mentah: hanya referensi, tidak dipakai situs
+*.eps
+*.ai
+*.psd
+
+# Python (tes Playwright)
+__pycache__/
+*.pyc
+
+# File sistem & editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

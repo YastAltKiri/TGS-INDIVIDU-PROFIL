@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T16:30:26.967Z",
+        "reason": "Claude: lightbox img src is set by script.js when a photo is opened"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T16:38:11.965Z",
+        "reason": "Claude: full-bleed slabs/marquee; text sits in an inner .container with page padding"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T16:38:12.078Z",
+        "reason": "Claude: 1.15 is on the display-size .statement (1.6-3.1rem), not body text"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-06T16:38:16.376Z",
+        "reason": "user confirmed: landonorris.com-style marquee requested"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-06T16:38:16.484Z",
+        "reason": "Claude: offset card shadow on the cream projects slab, not a glow on a dark page"
+      }
+    ]
+  }
+}
