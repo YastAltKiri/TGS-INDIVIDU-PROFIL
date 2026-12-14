@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-06T16:38:16.484Z",
         "reason": "Claude: offset card shadow on the cream projects slab, not a glow on a dark page"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T11:18:06.019Z",
+        "reason": "owner-requested (CLAUDE.md): cat's lilac outline is 4x zero-blur drop-shadow and the focus ring is a 0-blur ink spread; hard outlines, not glows"
       }
     ]
   }

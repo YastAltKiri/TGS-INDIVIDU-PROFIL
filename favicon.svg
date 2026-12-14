@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ikon web: kepala kucing hitam chibi (sama dengan pet kucing di halaman), latar lilac -->
+  <rect width="64" height="64" rx="14" fill="#BEADFA"/>
+  <g transform="translate(32 34) scale(0.95) translate(-82 -32.25)">
+    <g fill="#1B1428">
+      <path d="M62 33 C60.5 23 62 13 65.5 5 C72.5 8.5 78.5 14 82 20 Z"/>
+      <path d="M82 20 C85.5 14 91.5 8.5 98.5 5 C102 13 103.5 23 102 33 Z"/>
+      <path d="M60 40 C60 26 70 18 82 18 C94 18 104 26 104 40 C104 52 94 59.5 82 59.5 C70 59.5 60 52 60 40 Z"/>
+    </g>
+    <g fill="#FFF3DA">
+      <circle cx="73" cy="39" r="7"/>
+      <circle cx="91" cy="39" r="7"/>
+    </g>
+    <g fill="#1B1428">
+      <circle cx="73.6" cy="39.6" r="4.8"/>
+      <circle cx="91.6" cy="39.6" r="4.8"/>
+    </g>
+    <g fill="#FFF3DA">
+      <circle cx="75.5" cy="37.5" r="1.6"/>
+      <circle cx="93.5" cy="37.5" r="1.6"/>
+      <path d="M80.4 47.2 h3.2 l-1.6 1.8 Z"/>
+    </g>
+    <path d="M82 49 q-0.7 2.6 -2.8 2.1 M82 49 q0.7 2.6 2.8 2.1" fill="none" stroke="#FFF3DA" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

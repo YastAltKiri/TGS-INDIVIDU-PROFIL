@@ -7,6 +7,11 @@
   <meta name="description" content="Portofolio Riast Dwi Sanditya (Yast), mahasiswa Informatika Universitas Pancasila: biodata, hasil potret, dan proyek web.">
   <meta name="theme-color" content="#1B1428">
 
+  <!-- ikon web: kepala kucing (PNG untuk Safari, SVG untuk browser lain, apple-touch untuk layar utama HP) -->
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
   <!-- font: Bricolage Grotesque (judul), Figtree (isi), Mrs Saint Delafield (tanda tangan) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +30,7 @@
   <div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
     <div class="opening-inner">
       <h2 class="opening-title" id="opening-title">Blackjack dulu?</h2>
-      <p class="opening-desc">Kumpulkan nilai sedekat mungkin ke 21 tanpa lewat. Menang, kalah, atau seri, biodata saya terbuka setelahnya.</p>
+      <p class="opening-desc">Kumpulkan nilai sedekat mungkin ke 21 tanpa lewat. Menang, kalah, atau seri, biodata gua terbuka setelahnya.</p>
 
       <div class="bj-table">
         <div class="bj-hand">
@@ -75,7 +80,7 @@
 
     <!-- BERANDA (HERO) -->
     <section id="beranda" class="hero">
-      <p class="hello">Halo <span class="wave" aria-hidden="true"><i class="fi fi-sr-hand-wave"></i></span> saya</p>
+      <p class="hello">Halo <span class="wave" aria-hidden="true"><i class="fi fi-sr-hand-wave"></i></span> gua</p>
 
       <h1 class="hero-name" aria-label="Riast Dwi Sanditya">
         <span class="line" aria-hidden="true"><span>Riast</span></span>
@@ -91,9 +96,9 @@
         <span class="signature" aria-hidden="true">Yast</span>
 
         <!-- PET KUCING: mulai tidur di atas foto; script.js memindahkannya ke section yang sedang dibaca -->
-        <div class="cat" id="cat" data-act="sleep" aria-hidden="true">
+        <div class="cat" id="cat" data-act="sleep" role="button" tabindex="0" aria-label="Kucing, tekan untuk mendengar suaranya">
           <!-- gaya: siluet kucing hitam chibi (kepala besar, mata bulat), garis tepi lilac dari CSS -->
-          <svg viewBox="0 0 120 90">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
             <defs>
               <path id="cat-head-shape" d="M60 40 C60 26 70 18 82 18 C94 18 104 26 104 40 C104 52 94 59.5 82 59.5 C70 59.5 60 52 60 40 Z"/>
               <!-- kepala tanpa mata (mata berbeda tiap pose) -->
@@ -116,6 +121,7 @@
                 <g transform="translate(4 26) rotate(-6 82 40)">
                   <use href="#cat-head"/>
                   <path class="cat-closed" d="M68 41 q5 4 10 0 M86 41 q5 4 10 0"/>
+                  <g class="sound-waves"><path d="M106 42 q4 5 0 10 M111 39 q6 8 0 16"/></g>
                 </g>
               </g>
               <g class="zzz">
@@ -138,6 +144,7 @@
                     <circle class="cat-pupil" cx="73.6" cy="39.6" r="4.6"/><circle class="cat-pupil" cx="91.6" cy="39.6" r="4.6"/>
                     <circle class="cat-glint" cx="75.4" cy="37.6" r="1.5"/><circle class="cat-glint" cx="93.4" cy="37.6" r="1.5"/>
                   </g>
+                  <g class="sound-waves"><path d="M106 42 q4 5 0 10 M111 39 q6 8 0 16"/></g>
                 </g>
               </g>
 
@@ -181,6 +188,7 @@
                   <circle class="cat-pupil" cx="73.6" cy="39.6" r="4.6"/><circle class="cat-pupil" cx="91.6" cy="39.6" r="4.6"/>
                   <circle class="cat-glint" cx="75.4" cy="37.6" r="1.5"/><circle class="cat-glint" cx="93.4" cy="37.6" r="1.5"/>
                 </g>
+                <g class="sound-waves"><path d="M106 42 q4 5 0 10 M111 39 q6 8 0 16"/></g>
               </g>
               <g class="ball">
                 <circle class="cat-yarn" cx="95" cy="80" r="6.2"/>
@@ -193,14 +201,14 @@
 
       <div class="hero-text">
         <!-- teks mengetik otomatis -->
-        <p class="typing">Saya <span class="typing-text" id="typing-text">suka Indomie Ayam Geprek</span><span class="cursor" aria-hidden="true">|</span></p>
+        <p class="typing">Gua <span class="typing-text" id="typing-text">Suka Indomie Ayam Geprek</span><span class="cursor" aria-hidden="true">|</span></p>
 
-        <p class="lead">Mahasiswa Teknik Informatika yang suka main dan memotret. Di sini saya pamerkan hasil potret dan proyek yang sudah saya deploy.</p>
+        <p class="lead">Cuman seorang anak kecil yang mencoba memahami dunia dewasa.</p>
 
         <!-- lencana ringkas -->
         <ul class="hero-badges">
-          <li><i class="fi fi-sr-graduation-cap" aria-hidden="true"></i> Informatika, Universitas Pancasila</li>
-          <li><i class="fi fi-sr-chalkboard-user" aria-hidden="true"></i> Asisten praktikum PBO</li>
+          <li><i class="fi fi-sr-graduation-cap" aria-hidden="true"></i>S1 Informatika, Universitas Pancasila</li>
+          <li><i class="fi fi-sr-chalkboard-user" aria-hidden="true"></i> Asisten praktikum</li>
           <li><i class="fi fi-sr-camera" aria-hidden="true"></i> Fotografi</li>
         </ul>
 
@@ -214,24 +222,24 @@
     <!-- TENTANG -->
     <section id="tentang" class="slab slab-cream">
       <div class="container">
-        <h2>Tentang Saya</h2>
+        <h2>Tentang gua</h2>
 
         <!-- paragraf pertama jadi pernyataan besar (kata-katanya menyala saat di-scroll) -->
-        <p class="statement" id="statement">Halo, saya Riast, mahasiswa Informatika di Universitas Pancasila. Saya suka membangun hal-hal yang bisa langsung dipakai, mulai dari website sederhana sampai sistem yang punya database dan beberapa peran pengguna.</p>
+        <p class="statement" id="statement">Hidup tuh gitu-gitu aja, mungkin bukan perjalanan yang sempurna, tapi perjalanan ini cuman gua yang merasakannya.</p>
 
         <div class="about-grid">
           <div class="about-text">
-            <p>Di kampus saya belajar rekayasa perangkat lunak, desain web, sistem informasi geografis, analisis dan desain berorientasi objek, serta etika profesi. Saya juga asisten praktikum Pemrograman Berorientasi Objek dan Desain Web.</p>
-            <p>Di luar kode, saya memotret. Keduanya saling melengkapi: ngoding melatih saya berpikir runtut, memotret melatih saya memperhatikan detail.</p>
+            <p>Memulai chapter baru di ibu kota ternyata menjadi chapter-chapter yang tidak pernah dibayangkan, walau tidak semua chapterya penuh dengan kebahagiaan tapi gua akan buat chapter-chapter ini menjadi volume terbaik dalam kehidupan gua.</p>
+            <p>Ternyata ga semua hobi sama, hobi foto dan main game ternyata alatnya mahal-mahal njir. Kalo ada yang mau hibah PC Gaming gua akan menerima dengan senang hati, Sony FX3 + lensa GMaster 24-70mm f2.8 juga boleh.</p>
           </div>
 
           <ul class="bio-list">
             <li><strong>Nama</strong> Riast Dwi Sanditya</li>
-            <li><strong>Studi</strong> Informatika, Universitas Pancasila</li>
-            <li><strong>Kegiatan</strong> Asisten praktikum PBO (Java) &amp; Desain Web (HTML, CSS, JS), mengikuti Celerates Acceleration Mastery Program, dan berkuliah</li>
-            <li><strong>Fokus</strong> Web Dev (UI/UX), Database, Learning New Things</li>
+            <li><strong>Studi</strong> S1 Informatika, Universitas Pancasila</li>
+            <li><strong>Kegiatan</strong> Asisten praktikum &amp; membuat buat projek-projek iseng yang ada di kepala.</li>
+            <li><strong>Fokus</strong> Web Dev (UI/UX), Database, &amp; Learning New Things</li>
             <li><strong>Hobi</strong> Fotografi dan Game</li>
-            <li><strong>Lokasi</strong> Indonesia</li>
+            <li><strong>Lokasi</strong> di Rumah (NOLEP)</li>
           </ul>
         </div>
       </div>
@@ -242,7 +250,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Keahlian</h2>
-          <p class="section-desc">Hal-hal yang biasa saya kerjakan dan alat yang saya pakai.</p>
+          <p class="section-desc">Hal-hal yang biasa gua kerjakan dan alat yang gua pakai.</p>
         </div>
 
         <div class="skill-list">
@@ -285,9 +293,9 @@
 
         <!-- topik yang sedang dipelajari -->
         <div class="learning">
-          <p class="learning-title"><i class="fi fi-sr-bulb" aria-hidden="true"></i> Sedang saya pelajari</p>
+          <p class="learning-title"><i class="fi fi-sr-bulb" aria-hidden="true"></i> Sedang dipelajari</p>
           <ul class="chips">
-            <li>Web Development UI/UX di Celerates Acceleration Mastery Program</li><li>Street Photography</li><li>Belajar Masak</li><li>Belajar Asisten</li>
+            <li>Web Development UI/UX</li><li>Street Photography</li><li>Belajar Masak</li><li>Belajar Asisten</li>
           </ul>
         </div>
       </div>
@@ -298,7 +306,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Perjalanan</h2>
-          <p class="section-desc">Cerita singkat perjalanan saya sejauh ini.</p>
+          <p class="section-desc">Cerita singkat perjalanan gua sejauh ini.</p>
         </div>
 
         <ol class="timeline">
@@ -306,7 +314,7 @@
             <span class="timeline-label">Awal</span>
             <div>
               <h3>Lahir dan besar di Samarinda</h3>
-              <p>Samarinda, Kalimantan Timur, adalah kota tempat saya tumbuh dan memulai semuanya.</p>
+              <p>Samarinda, Kalimantan Timur, adalah kota tempat gua tumbuh, bukan kota yang spesial untuk semua orang namun kota itu telah mengajarkan gua menjadi anak kecil yang penuh penasaran ini.</p>
             </div>
           </li>
 
@@ -314,7 +322,7 @@
             <span class="timeline-label">Sekolah</span>
             <div>
               <h3>Lulusan SMK Negeri 7 Samarinda</h3>
-              <p>Menempuh pendidikan menengah kejuruan sebelum melanjutkan ke perguruan tinggi.</p>
+              <p>Menempuh pendidikan menengah kejuruan di kota thai tea itu, menjadi angkatan uji coba berbagai kebijakan mulai dari kebijakan pemerintah hingga kebijakan sekolah.</p>
             </div>
           </li>
 
@@ -322,7 +330,7 @@
             <span class="timeline-label">Kuliah</span>
             <div>
               <h3>Berkuliah di Universitas Pancasila</h3>
-              <p>Melanjutkan studi di jurusan Informatika: rekayasa perangkat lunak, desain web, sistem informasi geografis, analisis dan desain berorientasi objek, serta etika profesi.</p>
+              <p>Melanjutkan studi di jurusan Informatika, sebenarnya bukan pilihan pertama namun keknya di umur gua saat itu memilih jurusan dengan persentase kelulusan yang besar adalah pilihan paling bijak.</p>
             </div>
           </li>
 
@@ -330,7 +338,7 @@
             <span class="timeline-label">Adaptasi</span>
             <div>
               <h3>Beradaptasi dengan Jakarta</h3>
-              <p>Belajar menyesuaikan diri dengan ritme kota yang baru, lingkungan baru, dan kehidupan kampus.</p>
+              <p>Ini kota apaan sih, macet amat. Jadi gini ya kota paling capek di Indonesia. Ohya angkot Depok lanc***.</p>
             </div>
           </li>
 
@@ -338,7 +346,7 @@
             <span class="timeline-label">Sekarang</span>
             <div>
               <h3>Menjadi asisten praktikum</h3>
-              <p>Membantu mahasiswa belajar di praktikum Pemrograman Berorientasi Objek (Java) dan Desain Web (HTML, CSS, JS).</p>
+              <p>Pengalaman baru mengajarkan gua untuk merasakan langsung apa itu Curse Of Knowledge, menjadi seseorang yang memahami sesuatu bukan berarti lu bisa membuat orang lain memahami hal tersebut seperti diri.</p>
             </div>
           </li>
         </ol>
@@ -350,7 +358,7 @@
       <div class="gallery-pin">
         <div class="container section-head">
           <h2>Hasil Potret</h2>
-          <p class="section-desc">Kumpulan hasil potret saya. Klik foto untuk melihatnya lebih besar.</p>
+          <p class="section-desc">Kumpulan hasil potret gua. Klik foto untuk melihatnya lebih besar.</p>
         </div>
 
         <div class="gallery" id="gallery">
@@ -404,7 +412,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Proyek Coding</h2>
-          <p class="section-desc">Proyek yang pernah saya bangun. Klik "Lihat Demo" untuk mencobanya langsung.</p>
+          <p class="section-desc">Proyek yang pernah gua bangun. Klik "Lihat Demo" untuk mencobanya langsung.</p>
         </div>
 
         <div class="projects">
@@ -419,6 +427,7 @@
               <div class="demo-login">
                 <p class="demo-login-title">Akun demo</p>
                 <ul>
+                  <li><strong>jika tidak bisa berarti gua males reactivate</strong></li>
                   <li><strong>Karyawan</strong> karyawan1 / karyawan123</li>
                   <li><strong>Admin</strong> admin / admin123</li>
                 </ul>
@@ -492,7 +501,7 @@
     <section id="kontak" class="slab slab-ink">
       <div class="container">
         <h2 class="contact-title">Kontak</h2>
-        <p class="section-desc">Punya ide proyek, ingin berdiskusi soal pemrograman, atau sekadar menyapa? Hubungi saya lewat salah satu kanal di bawah.</p>
+        <p class="section-desc">Punya ide proyek, ingin berdiskusi soal pemrograman, atau sekadar menyapa? Hubungi gua lewat salah satu kanal di bawah.</p>
 
         <ul class="contact-list">
           <li><a href="mailto:riastdwisanditya@gmail.com"><i class="fi fi-sr-envelope" aria-hidden="true"></i> <span>RiastDwiSanditya@gmail.com</span> <i class="fi fi-sr-arrow-up-right arrow" aria-hidden="true"></i></a></li>

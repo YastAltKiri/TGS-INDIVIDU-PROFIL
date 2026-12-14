@@ -85,11 +85,11 @@ document.querySelectorAll(".photo img, .avatar img, .card-thumb img").forEach((i
 // =========================================================
 const typingEl = document.getElementById("typing-text");
 const words = [
-  "suka Indomie Ayam Geprek",
-  "hobi Cekrak Cekrek",
-  "buat aplikasi web",
-  "mengajar praktikum",
-  "suka Mie Sedap Singaporean Laksa",
+  "Suka Indomie Ayam Geprek",
+  "Hobi Cekrak Cekrek",
+  "Buat Aplikasi Web",
+  "Mengajar Praktikum",
+  "Suka Mie Sedap Singaporean Laksa",
 ];
 
 if (typingEl && !reduceMotion) {
@@ -631,3 +631,55 @@ new ResizeObserver(measurePerches).observe(document.body);
 
 // kucing di luar layar: animasinya dijeda (lihat .cat.is-off di CSS)
 new IntersectionObserver(([e]) => cat.classList.toggle("is-off", !e.isIntersecting), { rootMargin: "100px" }).observe(cat);
+
+// =========================================================
+// SUARA KUCING: tekan kucing -> salah satu dari 9 suara (sound/cat-sound-N.mp3)
+// 1-6 meong, 7-9 dengkur (potongan satu rekaman purring). Semua sudah dipotong
+// dan disamakan kerasnya; dengkur sengaja sedikit lebih pelan.
+// =========================================================
+const CAT_SOUND_COUNT = 9;
+const catSounds = []; // elemen <audio>, dibuat saat pertama dipakai
+
+// urutan acak, tapi semua suara keluar sekali sebelum ada yang terulang
+let catSoundBag = [];
+let catSoundLast = -1;
+function nextCatSound() {
+  if (!catSoundBag.length) {
+    catSoundBag = Array.from({ length: CAT_SOUND_COUNT }, (_, k) => k).sort(() => Math.random() - 0.5);
+    if (catSoundBag[catSoundBag.length - 1] === catSoundLast) catSoundBag.reverse(); // jangan sama dengan yang barusan
+  }
+  return (catSoundLast = catSoundBag.pop());
+}
+
+let catSoundPlaying = null;
+function playCatSound() {
+  const i = nextCatSound();
+  const audio = (catSounds[i] ??= new Audio(`sound/cat-sound-${i + 1}.mp3`));
+  if (catSoundPlaying) catSoundPlaying.pause(); // suara sebelumnya berhenti, tidak bertumpuk
+  catSoundPlaying = audio;
+  audio.currentTime = 0;
+  audio.play().catch(() => {}); // gagal putar (mis. format tidak didukung) tidak boleh merusak halaman
+  cat.dataset.sound = i + 1;
+
+  if (reduceMotion) return;
+  // lompat kecil + gelombang suara di dekat mulut, selama suaranya berbunyi
+  const ms = (audio.duration || 1) * 1000;
+  cat.querySelector("svg").animate(
+    [{ transform: "none" }, { transform: "translateY(-8%) scale(0.96, 1.06)" }, { transform: "none" }],
+    { duration: 320, easing: "ease-out" }
+  );
+  cat.querySelectorAll(".sound-waves").forEach((w) =>
+    w.animate(
+      [{ opacity: 0, transform: "translateX(0)" }, { opacity: 1, offset: 0.2 }, { opacity: 0, transform: "translateX(4px)" }],
+      { duration: Math.max(500, ms), easing: "ease-out" }
+    )
+  );
+}
+
+cat.addEventListener("click", playCatSound);
+cat.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault(); // spasi tidak ikut menggulir halaman
+    playCatSound();
+  }
+});

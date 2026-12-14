@@ -96,6 +96,24 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1600)
         s = cat_state(pg)
         check(s["parent"] == "hero-portrait" and s["act"] == "sleep", f"kembali ke atas -> tidur lagi {s}")
+        # --- suara kucing: 9 file audio bisa dimuat dengan durasi wajar ---
+        durs = pg.evaluate("""async () => Promise.all(
+            Array.from({ length: CAT_SOUND_COUNT }, (_, k) => new Promise((ok) => {
+                const a = new Audio(`sound/cat-sound-${k + 1}.mp3`);
+                a.onloadedmetadata = () => ok(a.duration);
+                a.onerror = () => ok(-1);
+            })))""")
+        check(len(durs) == 9, f"ada 9 suara ({len(durs)})")
+        check(all(0.5 < d < 3 for d in durs), f"semua termuat, 0.5-3 detik {[round(d, 2) for d in durs]}")
+
+        # tekan 9x (klik mouse + keyboard): kesembilan suara keluar tanpa ada yang terulang
+        heard = []
+        pg.locator("#cat .pose-sleep").click()
+        heard.append(pg.evaluate("document.getElementById('cat').dataset.sound"))
+        for _ in range(8):
+            pg.locator("#cat").press("Enter")
+            heard.append(pg.evaluate("document.getElementById('cat').dataset.sound"))
+        check(sorted(heard, key=int) == [str(k) for k in range(1, 10)], f"9 tekan = 9 suara berbeda {heard}")
         check(not errors, f"tanpa error JS {errors}")
         pg.close()
     b.close()

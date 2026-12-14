@@ -1638,6 +1638,17 @@ figcaption span {
 .cat.side-right { right: 12%; }
 .cat.side-left  { left: 10%; }
 
+/* hanya badan kucing yang bisa ditekan (bersuara); area kosong di sekitarnya tetap tembus klik */
+.cat .pose { pointer-events: visiblePainted; cursor: pointer; }
+/* cincin fokus dua warna (ink + cream): terlihat di latar gelap, cream, maupun lilac */
+.cat:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--ink-deep);
+}
+.cat .sound-waves { opacity: 0; fill: none; stroke: var(--ink-deep); stroke-width: 2.4; stroke-linecap: round; }
+
 /* sedang melompat: dipindah ke <body> (posisi diisi script.js), di atas konten & header,
    di bawah lightbox (80) dan minigame (90) */
 .cat.is-flying { z-index: 70; }
