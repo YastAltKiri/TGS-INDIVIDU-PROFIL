@@ -12,3 +12,10 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+
+# Catatan & konfigurasi alat AI (Claude Code, impeccable, Copilot): hanya untuk pengerjaan, bukan bagian situs
+CLAUDE.md
+.claude/
+PRODUCT.md
+.impeccable/
+.github/modernize/
