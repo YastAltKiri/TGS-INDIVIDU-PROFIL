@@ -394,6 +394,17 @@ const bj = {
 let deck, player, dealer, dealerHidden, finished;
 const wait = (ms) => new Promise((ok) => setTimeout(ok, reduceMotion ? 0 : ms));
 
+// bunyi kartu (sound/card.mp3) tiap kartu dibagikan/dibuka; pembagian awal sebelum ada klik
+// biasanya diblokir browser (autoplay) -> diam saja, tidak error.
+// Semua <audio> dibuat setelah "load": elemen media yang dibuat lebih awal menahan event load.
+let cardSound;
+addEventListener("load", () => (cardSound = new Audio("sound/card.mp3")));
+function playCardSound() {
+  if (!cardSound) return;
+  cardSound.currentTime = 0;
+  cardSound.play().catch(() => {});
+}
+
 // gambar kartu baru saja (kartu lama tidak digambar ulang, supaya animasinya tidak terulang)
 function renderHand(el, hand, hideSecond) {
   hand.forEach((c, i) => {
@@ -407,6 +418,7 @@ function renderHand(el, hand, hideSecond) {
     } else {
       return;
     }
+    playCardSound();
     node.className = node.className.includes("flip") ? "pcard flip" : "pcard";
     if (hidden) {
       node.classList.add("back");
@@ -638,7 +650,16 @@ new IntersectionObserver(([e]) => cat.classList.toggle("is-off", !e.isIntersecti
 // dan disamakan kerasnya; dengkur sengaja sedikit lebih pelan.
 // =========================================================
 const CAT_SOUND_COUNT = 9;
-const catSounds = []; // elemen <audio>, dibuat saat pertama dipakai
+// elemen <audio>; diunduh (total ~190 KB) begitu halaman selesai dimuat, selagi minigame
+// pembuka masih dimainkan, supaya tekanan pertama pada kucing tidak telat
+// (tidak lebih awal: elemen media menahan event load)
+const catSounds = [];
+addEventListener("load", () => {
+  for (let k = 0; k < CAT_SOUND_COUNT; k++) {
+    catSounds[k] ??= new Audio(`sound/cat-sound-${k + 1}.mp3`);
+    catSounds[k].preload = "auto";
+  }
+});
 
 // urutan acak, tapi semua suara keluar sekali sebelum ada yang terulang
 let catSoundBag = [];

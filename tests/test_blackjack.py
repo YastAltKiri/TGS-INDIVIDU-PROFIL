@@ -84,7 +84,12 @@ with sync_playwright() as p:
     # ---- 3. tombol Lewati ----
     print("\n[Lewati]")
     pg = b.new_page(viewport={"width": 390, "height": 844})
+    sounds = []  # resource timing tidak mencatat file media, jadi pantau permintaan jaringan
+    pg.on("request", lambda r: r.url.endswith(".mp3") and sounds.append(r.url.split("/")[-1]))
     pg.goto(URL, wait_until="networkidle"); pg.wait_for_timeout(400)
+    # suara kartu & kucing sudah diunduh selagi minigame masih terbuka
+    check(pg.locator("#opening").is_visible() and "card.mp3" in sounds, "suara kartu diunduh selagi minigame terbuka")
+    check(all(f"cat-sound-{k}.mp3" in sounds for k in range(1, 10)), f"9 suara kucing diunduh sebelum minigame selesai {sorted(sounds)}")
     pg.keyboard.press("Tab")  # fokus awal di "Ambil kartu" -> Tab ke "Cukup"
     pg.locator("#bj-skip").click()
     pg.wait_for_selector("#opening", state="hidden", timeout=3000)
