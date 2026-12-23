@@ -1,0 +1,8 @@
+bricolage-grotesque.woff2   Bricolage Grotesque, (c) The Bricolage Grotesque Project Authors
+figtree.woff2               Figtree, (c) The Figtree Project Authors
+mrs-saint-delafield.woff2   Mrs Saint Delafield, (c) Alejandro Paul (Sudtipos)
+Ketiganya berlisensi SIL Open Font License 1.1: https://openfontlicense.org
+Berkas diambil dari Google Fonts (bagian huruf Latin saja).
+
+uicons-solid.woff2, uicons-brands.woff2
+Flaticon Uicons 3.3.1 (https://www.flaticon.com/uicons), hanya berisi ikon yang dipakai situs ini.

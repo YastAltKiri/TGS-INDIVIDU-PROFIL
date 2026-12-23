@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, ini lanjuttial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riast Dwi Sanditya | Biodata & Portofolio</title>
   <meta name="description" content="Portofolio Riast Dwi Sanditya (Yast), mahasiswa Informatika Universitas Pancasila: biodata, hasil potret, dan proyek web.">
   <meta name="theme-color" content="#1B1428">
@@ -12,50 +12,30 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- font: Bricolage Grotesque (judul), Figtree (isi), Mrs Saint Delafield (tanda tangan) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-
-  <!-- ikon Flaticon Uicons -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/solid/rounded.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/brands/all.css">
-
+  <!-- font, ikon & library disimpan di folder proyek (fonts/, vendor/): situs tidak bergantung pada server lain -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- OPENING: minigame blackjack (diatur script.js). Selesai main / Lewati -> biodata tampil -->
-  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
-    <div class="opening-inner">
-      <h2 class="opening-title" id="opening-title">Blackjack dulu?</h2>
-      <p class="opening-desc">Kumpulkan nilai sedekat mungkin ke 21 tanpa lewat. Menang, kalah, atau seri, biodata gua terbuka setelahnya.</p>
-
-      <div class="bj-table">
-        <div class="bj-hand">
-          <p class="bj-label">Bandar <span class="bj-score" id="dealer-score"></span></p>
-          <div class="bj-cards" id="dealer-cards"></div>
-        </div>
-        <div class="bj-hand">
-          <p class="bj-label">Kamu <span class="bj-score" id="player-score"></span></p>
-          <div class="bj-cards" id="player-cards"></div>
-        </div>
-      </div>
-
-      <p class="bj-result" id="bj-result" aria-live="polite"></p>
-
-      <div class="bj-actions">
-        <button class="btn btn-primary" id="bj-hit" type="button">Ambil kartu</button>
-        <button class="btn btn-outline" id="bj-stand" type="button">Cukup</button>
-      </div>
-
-      <button class="bj-skip" id="bj-skip" type="button">Lewati, langsung ke biodata <i class="fi fi-sr-arrow-small-right" aria-hidden="true"></i></button>
-    </div>
+  <!-- OPENING: kucing (#cat) dipindah script.js ke bawah balon ini, menyapa, lalu melompat ke atas foto -->
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" tabindex="-1">
+    <h2 class="opening-bubble" id="opening-title">Halo! Selamat datang di biodata Yast.</h2>
+    <button class="opening-skip" id="opening-skip" type="button">Lewati, langsung ke biodata <i class="fi fi-sr-arrow-small-right" aria-hidden="true"></i></button>
   </div>
 
   <!-- bar progres scroll -->
   <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- LOADING antar section yang berjauhan (diatur travel() di script.js) -->
+  <div class="gate" id="gate" aria-hidden="true">
+    <span class="gate-panel"></span>
+    <span class="gate-panel"></span>
+    <div class="gate-info">
+      <p class="gate-name"></p>
+      <div class="gate-bar"><svg viewBox="58 3 48 58"><use href="#cat-head"/><use href="#cat-eyes"/></svg></div>
+      <p class="gate-label">Loading <span class="gate-percent"></span></p>
+    </div>
+  </div>
 
   <!-- HEADER & NAVIGASI -->
   <header class="site-header">
@@ -80,6 +60,38 @@
 
     <!-- BERANDA (HERO) -->
     <section id="beranda" class="hero">
+      <!-- hiasan latar: ikon coding beterbangan & sesekali glitch, di bawah lapisan hitam 40% (.hero-icons di CSS).
+           --x --y --s = posisi diam & ukuran di desktop; --mx --my --ms = di HP/tablet (tanpa .m = hanya desktop).
+           Posisi diam dipakai saat animasi dikurangi / library gagal dimuat; selain itu script.js yang menerbangkannya -->
+      <div class="hero-icons" aria-hidden="true">
+        <svg class="hero-icons-defs" viewBox="0 0 48 48">
+          <symbol id="ic-code" viewBox="0 0 48 48"><path d="M15 13 5 24l10 11M33 13l10 11-10 11M28 8l-8 32"/></symbol>
+          <symbol id="ic-braces" viewBox="0 0 48 48"><path d="M18 7c-6 0-7 3-7 7v4c0 4-2 6-5 6 3 0 5 2 5 6v4c0 4 1 7 7 7M30 7c6 0 7 3 7 7v4c0 4 2 6 5 6-3 0-5 2-5 6v4c0 4-1 7-7 7"/></symbol>
+          <symbol id="ic-terminal" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="m12 18 6 6-6 6M23 31h12"/></symbol>
+          <symbol id="ic-database" viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="16" ry="6"/><path d="M8 11v26c0 3.3 7.2 6 16 6s16-2.7 16-6V11M8 24c0 3.3 7.2 6 16 6s16-2.7 16-6"/></symbol>
+          <symbol id="ic-branch" viewBox="0 0 48 48"><circle cx="13" cy="9" r="4.5"/><circle cx="13" cy="39" r="4.5"/><circle cx="35" cy="14" r="4.5"/><path d="M13 13.5v21M35 18.5c0 9-7 9.5-13 11-5 1.3-9 2.5-9 5"/></symbol>
+          <symbol id="ic-bug" viewBox="0 0 48 48"><rect x="14" y="16" width="20" height="26" rx="10"/><path d="M16.5 17a7.5 7.5 0 0 1 15 0M24 22v20M14 25H5M14 32H4M16 38l-8 5M34 25h9M34 32h10M32 38l8 5M19 10l-4-5M29 10l4-5"/></symbol>
+          <symbol id="ic-window" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="4"/><path d="M4 16h40M10 11.5h.1M15 11.5h.1M20 23l-5 5.5 5 5.5M28 23l5 5.5-5 5.5"/></symbol>
+          <symbol id="ic-cursor" viewBox="0 0 48 48"><path d="M9 6 41 21 27 26 21 41Z"/></symbol>
+          <symbol id="ic-chip" viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="20" y="20" width="8" height="8" rx="1"/><path d="M18 13V5M24 13V5M30 13V5M18 43v-8M24 43v-8M30 43v-8M13 18H5M13 24H5M13 30H5M43 18h-8M43 24h-8M43 30h-8"/></symbol>
+          <symbol id="ic-file" viewBox="0 0 48 48"><path d="M10 4h18l10 10v30H10ZM28 4v10h10M20 24l-4.5 5 4.5 5M28 24l4.5 5-4.5 5"/></symbol>
+          <symbol id="ic-hash" viewBox="0 0 48 48"><path d="m19 7-4 34M34 7l-4 34M8 17h33M7 31h33"/></symbol>
+          <symbol id="ic-semi" viewBox="0 0 48 48"><circle class="solid" cx="24" cy="15" r="4.5"/><path class="solid" d="M19.5 30a4.5 4.5 0 1 1 9 .5c0 6-3 9.5-7 11.5l-1.200-2c2-1.300 3.200-3 3.5-5.5a4.5 4.5 0 0 1-4.300-4.5Z"/></symbol>
+        </svg>
+        <span class="hero-icon m" style="--x: 51%; --y: 59%; --s: 7rem; --r: -10deg; --o: 0.8; --mx: 44%; --my: 9.5%; --ms: 2.8rem"><span><svg><use href="#ic-code"/></svg></span></span>
+        <span class="hero-icon m" style="--x: 96.5%; --y: 47%; --s: 6.4rem; --r: 7deg; --o: 0.6; --mx: 93%; --my: 43%; --ms: 2.2rem"><span><svg><use href="#ic-terminal"/></svg></span></span>
+        <span class="hero-icon cream m" style="--x: 46%; --y: 13%; --s: 5rem; --r: 8deg; --o: 0.6; --mx: 84%; --my: 69%; --ms: 2.8rem"><span><svg><use href="#ic-braces"/></svg></span></span>
+        <span class="hero-icon m" style="--x: 61.5%; --y: 26%; --s: 5.4rem; --r: 10deg; --o: 0.75; --mx: 95%; --my: 82%; --ms: 2.6rem"><span><svg><use href="#ic-branch"/></svg></span></span>
+        <span class="hero-icon m" style="--x: 57%; --y: 86%; --s: 4.4rem; --r: -14deg; --o: 0.65; --mx: 62%; --my: 93%; --ms: 2.5rem"><span><svg><use href="#ic-bug"/></svg></span></span>
+        <span class="hero-icon cream" style="--x: 71.5%; --y: 15.5%; --s: 4.6rem; --r: -6deg; --o: 0.5"><span><svg><use href="#ic-window"/></svg></span></span>
+        <span class="hero-icon m" style="--x: 45.5%; --y: 38%; --s: 3.8rem; --r: -8deg; --o: 0.55; --mx: 6%; --my: 94.5%; --ms: 2.4rem"><span><svg><use href="#ic-database"/></svg></span></span>
+        <span class="hero-icon" style="--x: 30%; --y: 11%; --s: 4.2rem; --r: 6deg; --o: 0.6"><span><svg><use href="#ic-chip"/></svg></span></span>
+        <span class="hero-icon cream" style="--x: 92%; --y: 91%; --s: 3.2rem; --r: -10deg; --o: 0.5"><span><svg><use href="#ic-cursor"/></svg></span></span>
+        <span class="hero-icon cream" style="--x: 57.5%; --y: 72%; --s: 3.2rem; --r: 12deg; --o: 0.6"><span><svg><use href="#ic-file"/></svg></span></span>
+        <span class="hero-icon" style="--x: 52%; --y: 31%; --s: 2.4rem; --r: -12deg; --o: 0.5"><span><svg><use href="#ic-hash"/></svg></span></span>
+        <span class="hero-icon" style="--x: 79%; --y: 93%; --s: 2.4rem; --r: 8deg; --o: 0.5"><span><svg><use href="#ic-semi"/></svg></span></span>
+      </div>
+
       <p class="hello">Halo <span class="wave" aria-hidden="true"><i class="fi fi-sr-hand-wave"></i></span> gua</p>
 
       <h1 class="hero-name" aria-label="Riast Dwi Sanditya">
@@ -93,7 +105,24 @@
         <div class="avatar" data-label="Foto profil">
           <img src="images/profil.jpeg" alt="Foto profil Yast" width="959" height="959">
         </div>
-        <span class="signature" aria-hidden="true">Yast</span>
+        <!-- tanda tangan "Yast": bentuk huruf dari font Mrs Saint Delafield (#sign-ink), dibuka oleh
+             6 tarikan pena di dalam <mask> supaya bisa "ditulis" (lihat writeSign di script.js) -->
+        <span class="signature" aria-hidden="true">
+          <svg class="sign" viewBox="-50 -730 1950 1360">
+            <defs>
+              <path id="sign-ink" d="M715 -152Q724 -152 724 -140Q724 -109 548 6Q372 120 256 175L232 208Q302 235 302 296Q302 356 242 435Q182 514 112 566Q42 619 2 619Q-37 619 -37 582Q-37 523 172 219Q169 218 162 218Q101 227 99 227Q82 227 82 216Q82 206 109 203Q145 195 206 169Q268 80 369 -55Q244 28 192 28Q171 28 160 16Q150 5 150 -28Q150 -62 190 -124Q230 -185 288 -252Q345 -318 402 -386Q460 -455 500 -522Q540 -590 540 -636Q540 -695 456 -695Q387 -695 292 -647Q198 -599 126 -522Q54 -446 54 -377Q54 -330 109 -330Q149 -330 193 -352Q237 -375 270 -406Q339 -470 357 -505Q366 -521 376 -521Q387 -521 387 -512Q387 -492 339 -442Q291 -393 218 -348Q145 -303 97 -303Q49 -303 32 -326Q15 -349 15 -381Q15 -437 88 -516Q160 -596 268 -656Q377 -716 467 -716Q580 -716 580 -617Q580 -568 542 -501Q503 -434 448 -369Q392 -304 336 -240Q204 -89 204 -21Q204 1 232 1Q276 1 396 -91Q553 -297 678 -434Q802 -570 842 -570Q870 -570 870 -549Q870 -503 754 -382Q638 -260 491 -144Q379 2 288 130Q405 71 524 -7Q642 -85 701 -144Q709 -152 715 -152ZM216 231Q7 530 7 573Q7 590 20 590Q48 590 106 542Q165 493 214 422Q264 351 264 301Q264 251 216 231ZM824 -540Q797 -540 549 -219Q662 -321 747 -414Q832 -508 832 -533Q832 -540 824 -540ZM924 -120Q918 -120 918 -124Q918 -129 925 -135Q958 -162 958 -184Q958 -198 933 -200Q888 -199 826 -135Q763 -71 763 -39Q763 -28 776 -28Q788 -28 809 -45Q828 -57 880 -105Q892 -117 903 -117Q917 -117 917 -104Q917 -99 914 -96Q911 -93 903 -84Q895 -74 889 -66Q871 -40 871 -32Q871 -12 887 -12Q908 -12 966 -50Q1024 -89 1072 -128L1120 -166Q1127 -171 1133 -171Q1139 -171 1139 -164V-162Q1062 -97 976 -40Q891 17 864 17Q832 17 832 -17Q832 -25 835 -32Q838 -39 838 -42Q838 -45 836 -46Q833 -46 798 -19Q762 8 736 8Q709 8 709 -20Q709 -48 746 -96Q784 -143 847 -182Q910 -221 970 -221Q984 -221 994 -214Q1003 -207 1003 -192Q1003 -178 974 -149Q945 -120 924 -120ZM1319 -166Q1327 -171 1332 -171Q1338 -171 1338 -164V-162Q1261 -97 1176 -40Q1090 17 1067 17Q1044 17 1028 8Q1013 0 1013 -11Q1013 -22 1019 -30Q1025 -37 1030 -37Q1035 -37 1046 -22Q1058 -6 1069 -6Q1092 -6 1105 -55Q1118 -104 1118 -122Q1118 -141 1116 -141Q1113 -141 1111 -139L1082 -116L1078 -131Q1141 -181 1151 -198Q1157 -214 1168 -214Q1175 -214 1175 -209Q1175 -204 1168 -188Q1161 -171 1150 -113Q1138 -55 1138 -46Q1138 -37 1143 -37Q1213 -80 1291 -144ZM1859 -424 1716 -431Q1628 -431 1541 -424L1546 -404Q1546 -393 1481 -320Q1416 -248 1351 -162Q1286 -77 1286 -36Q1286 -20 1298 -20Q1309 -20 1350 -48Q1426 -98 1489 -149L1511 -167Q1518 -172 1523 -172Q1528 -172 1528 -166V-163Q1532 -163 1474 -119Q1417 -75 1352 -31Q1286 13 1269 13Q1240 13 1240 -13Q1240 -51 1282 -118Q1325 -185 1376 -244Q1426 -304 1472 -357Q1517 -410 1521 -422Q1411 -412 1352 -398L1332 -394Q1324 -393 1324 -379Q1324 -373 1310 -373Q1296 -373 1276 -380Q1255 -386 1255 -398Q1255 -410 1275 -414Q1423 -440 1485 -446Q1547 -451 1568 -452Q1588 -454 1632 -455Q1675 -456 1690 -456Q1735 -458 1796 -458Q1856 -458 1869 -453Q1882 -448 1882 -434Q1882 -424 1859 -424Z"/>
+              <mask id="sign-hero" class="sign-mask" maskUnits="userSpaceOnUse" x="-50" y="-730" width="1950" height="1360">
+                <path id="sign-pen-1" pathLength="1" d="M378 -512C372 -502 360 -478 340 -455 320 -432 282 -396 255 -375 228 -354 201 -340 175 -330 149 -320 120 -314 97 -316 74 -318 48 -331 38 -345 28 -359 26 -373 35 -400 44 -427 68 -471 95 -505 122 -539 161 -577 200 -605 239 -633 287 -658 330 -675 373 -692 424 -705 460 -706 496 -707 532 -698 548 -680 564 -662 565 -637 555 -600 545 -563 518 -504 490 -460 462 -416 428 -381 390 -335 352 -289 294 -231 260 -185 226 -139 197 -92 185 -60 173 -28 179 -4 190 8 201 20 215 26 250 12 285 -2 348 -29 400 -75 452 -121 510 -206 560 -265 610 -324 660 -384 700 -430 740 -476 775 -519 800 -540 825 -561 842 -559 850 -555 858 -551 863 -541 848 -515 833 -489 795 -439 760 -400 725 -361 682 -319 640 -280 598 -241 553 -212 510 -165 467 -118 425 -60 380 0 335 60 287 129 240 195 193 261 139 338 100 395 61 452 24 507 5 540 -14 573 -16 584 -12 595 -8 606 6 614 30 605 54 596 96 572 130 540 164 508 209 453 235 415 261 377 280 338 284 310 288 282 274 266 262 250 250 234 235 221 215 215 195 209 159 214 140 214 121 214 107 216 100 216"/>
+                <path id="sign-pen-2" pathLength="1" d="M100 216C117 212 153 213 200 195 247 177 320 142 380 110 440 78 510 34 560 0 610 -34 654 -71 680 -95 706 -119 709 -137 715 -145"/>
+                <path id="sign-pen-3" pathLength="1" d="M925 -122C932 -128 957 -147 965 -160 973 -173 981 -192 975 -200 969 -208 952 -214 930 -208 908 -202 868 -186 840 -165 812 -144 778 -108 760 -85 742 -62 735 -38 733 -25 731 -12 739 -6 750 -8 761 -10 775 -18 800 -35 825 -52 891 -112 900 -112 909 -112 862 -54 855 -35 848 -16 848 -4 855 0 862 4 876 3 900 -8 924 -19 962 -42 1000 -68 1038 -94 1108 -149 1130 -165"/>
+                <path id="sign-pen-4" pathLength="1" d="M1130 -160C1136 -168 1166 -213 1168 -208 1170 -203 1153 -157 1145 -130 1137 -103 1132 -68 1120 -45 1108 -22 1091 2 1075 6 1059 10 1031 -17 1022 -22"/>
+                <path id="sign-pen-5" pathLength="1" d="M1040 -10C1046 -7 1058 8 1075 6 1092 4 1112 -3 1140 -20 1168 -37 1208 -70 1240 -95 1272 -120 1297 -131 1330 -168 1363 -205 1406 -273 1440 -315 1474 -357 1525 -411 1535 -420 1545 -429 1526 -404 1500 -370 1474 -336 1416 -262 1380 -215 1344 -168 1305 -119 1285 -85 1265 -51 1260 -22 1262 -10 1264 2 1277 -1 1300 -12 1323 -23 1363 -52 1400 -78 1437 -104 1502 -153 1522 -168"/>
+                <path id="sign-pen-6" pathLength="1" d="M1280 -398C1287 -397 1292 -387 1320 -392 1348 -397 1403 -422 1450 -430 1497 -438 1530 -441 1600 -443 1670 -445 1825 -441 1870 -441"/>
+              </mask>
+            </defs>
+            <g mask="url(#sign-hero)"><use href="#sign-ink"/></g>
+          </svg>
+        </span>
 
         <!-- PET KUCING: mulai tidur di atas foto; script.js memindahkannya ke section yang sedang dibaca -->
         <div class="cat" id="cat" data-act="sleep" role="button" tabindex="0" aria-label="Kucing, tekan untuk mendengar suaranya">
@@ -103,21 +132,30 @@
               <path id="cat-head-shape" d="M60 40 C60 26 70 18 82 18 C94 18 104 26 104 40 C104 52 94 59.5 82 59.5 C70 59.5 60 52 60 40 Z"/>
               <!-- kepala tanpa mata (mata berbeda tiap pose) -->
               <g id="cat-head">
-                <path class="cat-sil" d="M62 33 C60.5 23 62 13 65.5 5 C72.5 8.5 78.5 14 82 20 Z"/>
-                <path class="cat-sil" d="M82 20 C85.5 14 91.5 8.5 98.5 5 C102 13 103.5 23 102 33 Z"/>
+                <path class="cat-sil cat-ear" d="M62 33 C60.5 23 62 13 65.5 5 C72.5 8.5 78.5 14 82 20 Z"/>
+                <path class="cat-sil cat-ear cat-ear-r" d="M82 20 C85.5 14 91.5 8.5 98.5 5 C102 13 103.5 23 102 33 Z"/>
                 <use class="cat-sil" href="#cat-head-shape"/>
                 <path class="cat-nose" d="M80.6 47 h2.8 l-1.4 1.6 Z"/>
                 <path class="cat-mouth" d="M82 48.6 q-0.6 2.4 -2.6 2 M82 48.6 q0.6 2.4 2.6 2"/>
                 <!-- kumis di dalam pipi: kumis di luar kepala ikut tertebalkan oleh garis tepi -->
                 <path class="cat-whisker" d="M63.5 45 l6 1 M63.5 48.5 l6 -0.2 M100.5 45 l-6 1 M100.5 48.5 l-6 -0.2"/>
               </g>
+              <!-- satu kaki + kaus kaki putih; tepi atas kaus kaki bergelombang seperti bulu -->
+              <g id="cat-leg">
+                <rect class="cat-sil" width="8.5" height="24" rx="4.25"/>
+                <path class="cat-sock" d="M0 17.4 q1.3 -1.9 2.8 -0.6 q1.3 -1.7 2.8 -0.1 q1.5 -1.1 2.9 0.7 V19.75 A4.25 4.25 0 0 1 0 19.75 Z"/>
+              </g>
+              <!-- telapak depan saat duduk -->
+              <path id="cat-toe" class="cat-sock" d="M3 5.4 C-0.4 5.4 -0.6 1.6 2.2 0.9 q1.5 -1.6 3.2 -0.5 q1.7 -1.3 3.3 0.1 q1.9 -0.7 3 1 C13 3 12.6 5.4 9.8 5.4 Z"/>
             </defs>
 
             <!-- pose tidur: meringkuk, mata terpejam, ekor melengkung di belakang -->
             <g class="pose pose-sleep">
-              <path class="cat-tail" d="M31 81 C20 81 17 72 21 66 C24 61 22 56 18 55"/>
+              <path class="cat-hit" d="M26 70 L64 32 H98 V84 H26 Z"/>
+              <g class="tail"><path class="cat-tail" d="M31 81 C20 81 17 72 21 66"/><path class="cat-tail tail-tip" d="M21 66 C24 61 22 56 18 55"/></g>
               <g class="breathe">
                 <path class="cat-sil" d="M30 86 C24 86 23 76 29 69 C37 61 56 59 70 62 C82 65 90 74 90 82 C90 85 89 86 87 86 Z"/>
+                <use href="#cat-toe" x="54" y="80.7"/>
                 <g transform="translate(4 26) rotate(-6 82 40)">
                   <use href="#cat-head"/>
                   <path class="cat-closed" d="M68 41 q5 4 10 0 M86 41 q5 4 10 0"/>
@@ -131,17 +169,17 @@
 
             <!-- pose duduk: juga dipakai untuk memotret, mengetik, dan melambai -->
             <g class="pose pose-sit">
-              <g class="tail"><path class="cat-tail" d="M44 82 C30 85 25 74 30 66 C34 60 31 53 26 51"/></g>
-              <path class="cat-sil" d="M47 86 C39 86 37 74 41 62 C44 52 51 47 60 47 C69 47 76 52 79 62 C83 74 81 86 73 86 Z"/>
-              <path class="cat-gap" d="M60 80 v4"/>
+              <g class="tail"><path class="cat-tail" d="M44 82 C30 85 25 74 30 66"/><path class="cat-tail tail-tip" d="M30 66 C34 60 31 53 26 51"/></g>
+              <path class="cat-sil breathe" d="M47 86 C39 86 37 74 41 62 C44 52 51 47 60 47 C69 47 76 52 79 62 C83 74 81 86 73 86 Z"/>
+              <use href="#cat-toe" x="46.4" y="80.6"/><use href="#cat-toe" x="61.2" y="80.6"/>
               <!-- kontak: lengan melambai -->
-              <path class="cat-limb prop prop-wave arm-wave" d="M73 61 L85 41"/>
-              <g transform="translate(-22 -8)">
+              <g class="prop prop-wave arm-wave"><path class="cat-limb" d="M73 61 L85 41"/><path class="cat-limb cat-limb-sock" d="M83.7 43.2 L85 41"/></g>
+              <g class="lift" transform="translate(-22 -8)">
                 <g class="head">
                   <use href="#cat-head"/>
-                  <g class="eyes">
-                    <circle class="cat-eye-w" cx="73" cy="39" r="6.6"/><circle class="cat-eye-w" cx="91" cy="39" r="6.6"/>
-                    <circle class="cat-pupil" cx="73.6" cy="39.6" r="4.6"/><circle class="cat-pupil" cx="91.6" cy="39.6" r="4.6"/>
+                  <g class="eyes" id="cat-eyes">
+                    <circle class="cat-eye-l" cx="73" cy="39" r="6.8"/><circle class="cat-eye-r" cx="91" cy="39" r="6.8"/>
+                    <circle class="cat-pupil" cx="73.5" cy="39.5" r="4.1"/><circle class="cat-pupil" cx="91.5" cy="39.5" r="4.1"/>
                     <circle class="cat-glint" cx="75.4" cy="37.6" r="1.5"/><circle class="cat-glint" cx="93.4" cy="37.6" r="1.5"/>
                   </g>
                   <g class="sound-waves"><path d="M106 42 q4 5 0 10 M111 39 q6 8 0 16"/></g>
@@ -157,8 +195,8 @@
                   <circle class="cat-glint" cx="62" cy="65.5" r="1.6"/>
                   <rect class="cat-glint" x="68" y="60.5" width="4.5" height="3" rx="0.8"/>
                 </g>
-                <ellipse class="cat-sil" cx="45" cy="68" rx="4.6" ry="4.2"/>
-                <ellipse class="cat-sil" cx="75" cy="68" rx="4.6" ry="4.2"/>
+                <ellipse class="cat-sil" cx="43.6" cy="68.6" rx="5.4" ry="4.8"/><ellipse class="cat-sock" cx="46" cy="68" rx="3.9" ry="3.8"/>
+                <ellipse class="cat-sil" cx="76.4" cy="68.6" rx="5.4" ry="4.8"/><ellipse class="cat-sock" cx="74" cy="68" rx="3.9" ry="3.8"/>
                 <path class="cat-flash" d="M70 49 l1.8 6.2 l6.2 1.8 l-6.2 1.8 l-1.8 6.2 l-1.8 -6.2 l-6.2 -1.8 l6.2 -1.8 Z"/>
               </g>
 
@@ -167,32 +205,36 @@
                 <path class="cat-prop" d="M41 61 Q41 59 43 59 L77 59 Q79 59 79 61 L79 79 L41 79 Z"/>
                 <circle class="cat-logo" cx="60" cy="69" r="3"/>
                 <path class="cat-prop" d="M33 79 L87 79 L84 85 Q83.5 86 82 86 L38 86 Q36.5 86 36 85 Z"/>
-                <ellipse class="cat-sil paw-l" cx="44" cy="79" rx="5" ry="3.4"/>
-                <ellipse class="cat-sil paw-r" cx="76" cy="79" rx="5" ry="3.4"/>
+                <g class="paw-l"><ellipse class="cat-sil" cx="43" cy="77.4" rx="6" ry="4.6"/><ellipse class="cat-sock" cx="44.4" cy="79" rx="4.5" ry="3"/></g>
+                <g class="paw-r"><ellipse class="cat-sil" cx="77" cy="77.4" rx="6" ry="4.6"/><ellipse class="cat-sock" cx="75.6" cy="79" rx="4.5" ry="3"/></g>
                 <g class="bits"><text x="84" y="46">&lt;/&gt;</text><text x="84" y="46">{ }</text></g>
               </g>
             </g>
 
             <!-- pose berdiri: dipakai untuk jalan, main bola, dan melompat -->
             <g class="pose pose-stand">
-              <g class="tail"><path class="cat-tail" d="M33 56 C22 55 17 44 22 34 C26 27 25 20 20 16"/></g>
-              <rect class="cat-sil leg leg-b leg-back"  x="42" y="62" width="8.5" height="24" rx="4.25"/>
-              <rect class="cat-sil leg leg-a leg-front" x="73" y="62" width="8.5" height="24" rx="4.25"/>
-              <path class="cat-sil" d="M36 47 C46 42 60 42 68 46 C74 50 75 60 73 68 C71 75 62 78 50 78 C38 78 30 75 29 67 C28 58 30 51 36 47 Z"/>
-              <rect class="cat-sil leg leg-a leg-back"  x="31" y="62" width="8.5" height="24" rx="4.25"/>
-              <rect class="cat-sil leg leg-b leg-front paw" x="61" y="62" width="8.5" height="24" rx="4.25"/>
+              <g class="bob"><g class="tail"><path class="cat-tail" d="M33 56 C22 55 17 44 22 34"/><path class="cat-tail tail-tip" d="M22 34 C26 27 25 20 20 16"/></g></g>
+              <!-- --fase = urutan langkah: belakang dekat, depan dekat, belakang jauh, depan jauh -->
+              <g class="leg leg-back" style="--fase: 0.5"><use href="#cat-leg" x="42" y="62"/></g>
+              <g class="leg leg-front" style="--fase: 0.75"><use href="#cat-leg" x="68" y="62"/></g>
+              <!-- dada (kanan) & pinggul (kiri) lebih lebar dari pangkal kaki, supaya semua kaki selalu menyatu dengan badan -->
+              <path class="cat-sil bob" d="M36 47 C46 42 62 42 71 46 C78 50 81 58 80 65 C79 72 72 74 62 73.5 C54 73 49 73.5 43 74.5 C34 76 29 73 28.5 66 C28 58 30 51 36 47 Z"/>
+              <g class="leg leg-back" style="--fase: 0"><use href="#cat-leg" x="31" y="62"/></g>
+              <g class="leg leg-front paw" style="--fase: 0.25"><use href="#cat-leg" x="59" y="62"/></g>
+              <g class="bob">
               <g class="head">
                 <use href="#cat-head"/>
                 <g class="eyes">
-                  <circle class="cat-eye-w" cx="73" cy="39" r="6.6"/><circle class="cat-eye-w" cx="91" cy="39" r="6.6"/>
-                  <circle class="cat-pupil" cx="73.6" cy="39.6" r="4.6"/><circle class="cat-pupil" cx="91.6" cy="39.6" r="4.6"/>
+                  <circle class="cat-eye-l" cx="73" cy="39" r="6.8"/><circle class="cat-eye-r" cx="91" cy="39" r="6.8"/>
+                  <circle class="cat-pupil" cx="73.5" cy="39.5" r="4.1"/><circle class="cat-pupil" cx="91.5" cy="39.5" r="4.1"/>
                   <circle class="cat-glint" cx="75.4" cy="37.6" r="1.5"/><circle class="cat-glint" cx="93.4" cy="37.6" r="1.5"/>
                 </g>
                 <g class="sound-waves"><path d="M106 42 q4 5 0 10 M111 39 q6 8 0 16"/></g>
               </g>
+              </g>
               <g class="ball">
-                <circle class="cat-yarn" cx="95" cy="80" r="6.2"/>
-                <path class="cat-yarn-line" d="M89.5 78 q5.5 3.5 11 0 M90.5 83 q4.5 -5 9 -6 M92 75 q4 6 7 10"/>
+                <circle class="cat-yarn" cx="99" cy="80" r="6.2"/>
+                <path class="cat-yarn-line" d="M93.5 78 q5.5 3.5 11 0 M94.5 83 q4.5 -5 9 -6 M96 75 q4 6 7 10"/>
               </g>
             </g>
           </svg>
@@ -309,47 +351,57 @@
           <p class="section-desc">Cerita singkat perjalanan gua sejauh ini.</p>
         </div>
 
-        <ol class="timeline">
-          <li class="timeline-item">
-            <span class="timeline-label">Awal</span>
-            <div>
-              <h3>Lahir dan besar di Samarinda</h3>
-              <p>Samarinda, Kalimantan Timur, adalah kota tempat gua tumbuh, bukan kota yang spesial untuk semua orang namun kota itu telah mengajarkan gua menjadi anak kecil yang penuh penasaran ini.</p>
-            </div>
-          </li>
+        <div class="journey">
+          <!-- jendela kereta: pemandangan Samarinda -> Jakarta bergeser mengikuti scroll (--trip dari script.js) -->
+          <div class="trip" id="trip" aria-hidden="true">
+            <div class="trip-sky"></div>
+            <img src="images/perjalanan/jauh.svg" alt="" width="1900" height="800" loading="lazy" decoding="async">
+            <img src="images/perjalanan/tengah.svg" alt="" width="3000" height="800" loading="lazy" decoding="async">
+            <img src="images/perjalanan/dekat.svg" alt="" width="4600" height="800" loading="lazy" decoding="async">
+          </div>
 
-          <li class="timeline-item">
-            <span class="timeline-label">Sekolah</span>
-            <div>
-              <h3>Lulusan SMK Negeri 7 Samarinda</h3>
-              <p>Menempuh pendidikan menengah kejuruan di kota thai tea itu, menjadi angkatan uji coba berbagai kebijakan mulai dari kebijakan pemerintah hingga kebijakan sekolah.</p>
-            </div>
-          </li>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-label">Awal</span>
+              <div>
+                <h3>Lahir dan besar di Samarinda</h3>
+                <p>Samarinda, Kalimantan Timur, adalah kota tempat gua tumbuh, bukan kota yang spesial untuk semua orang namun kota itu telah mengajarkan gua menjadi anak kecil yang penuh penasaran ini.</p>
+              </div>
+            </li>
 
-          <li class="timeline-item">
-            <span class="timeline-label">Kuliah</span>
-            <div>
-              <h3>Berkuliah di Universitas Pancasila</h3>
-              <p>Melanjutkan studi di jurusan Informatika, sebenarnya bukan pilihan pertama namun keknya di umur gua saat itu memilih jurusan dengan persentase kelulusan yang besar adalah pilihan paling bijak.</p>
-            </div>
-          </li>
+            <li class="timeline-item">
+              <span class="timeline-label">Sekolah</span>
+              <div>
+                <h3>Lulusan SMK Negeri 7 Samarinda</h3>
+                <p>Menempuh pendidikan menengah kejuruan di kota thai tea itu, menjadi angkatan uji coba berbagai kebijakan mulai dari kebijakan pemerintah hingga kebijakan sekolah.</p>
+              </div>
+            </li>
 
-          <li class="timeline-item">
-            <span class="timeline-label">Adaptasi</span>
-            <div>
-              <h3>Beradaptasi dengan Jakarta</h3>
-              <p>Ini kota apaan sih, macet amat. Jadi gini ya kota paling capek di Indonesia. Ohya angkot Depok lanc***.</p>
-            </div>
-          </li>
+            <li class="timeline-item">
+              <span class="timeline-label">Kuliah</span>
+              <div>
+                <h3>Berkuliah di Universitas Pancasila</h3>
+                <p>Melanjutkan studi di jurusan Informatika, sebenarnya bukan pilihan pertama namun keknya di umur gua saat itu memilih jurusan dengan persentase kelulusan yang besar adalah pilihan paling bijak.</p>
+              </div>
+            </li>
 
-          <li class="timeline-item">
-            <span class="timeline-label">Sekarang</span>
-            <div>
-              <h3>Menjadi asisten praktikum</h3>
-              <p>Pengalaman baru mengajarkan gua untuk merasakan langsung apa itu Curse Of Knowledge, menjadi seseorang yang memahami sesuatu bukan berarti lu bisa membuat orang lain memahami hal tersebut seperti diri.</p>
-            </div>
-          </li>
-        </ol>
+            <li class="timeline-item">
+              <span class="timeline-label">Adaptasi</span>
+              <div>
+                <h3>Beradaptasi dengan Jakarta</h3>
+                <p>Ini kota apaan sih, macet amat. Jadi gini ya kota paling capek di Indonesia. Ohya angkot Depok lanc***.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <span class="timeline-label">Sekarang</span>
+              <div>
+                <h3>Menjadi asisten praktikum</h3>
+                <p>Pengalaman baru mengajarkan gua untuk merasakan langsung apa itu Curse Of Knowledge, menjadi seseorang yang memahami sesuatu bukan berarti lu bisa membuat orang lain memahami hal tersebut seperti diri.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -364,42 +416,42 @@
         <div class="gallery" id="gallery">
           <figure>
             <div class="photo" data-label="Foto 1">
-              <img src="images/web/foto-1.jpg" alt="Deskripsi foto 1" width="1800" height="1013" loading="lazy">
+              <img src="images/web/foto-1.jpg" alt="Deskripsi foto 1" width="1800" height="1013" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>Pemateri</strong> <span>Universitas Pancasila · Tahun 2026</span></figcaption>
           </figure>
 
           <figure>
             <div class="photo" data-label="Foto 2">
-              <img src="images/web/foto-2.jpg" alt="Deskripsi foto 2" width="1800" height="1013" loading="lazy">
+              <img src="images/web/foto-2.jpg" alt="Deskripsi foto 2" width="1800" height="1013" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>MC</strong> <span>Universitas Pancasila · Tahun 2026</span></figcaption>
           </figure>
 
           <figure>
             <div class="photo" data-label="Foto 3">
-              <img src="images/web/foto-3.jpg" alt="Deskripsi foto 3" width="1800" height="1200" loading="lazy">
+              <img src="images/web/foto-3.jpg" alt="Deskripsi foto 3" width="1800" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>Subuh yang sunyi</strong> <span>Tenggarong · Tahun 2023</span></figcaption>
           </figure>
 
           <figure class="is-portrait">
             <div class="photo" data-label="Foto 4">
-              <img src="images/web/foto-4.jpg" alt="Deskripsi foto 4" width="1800" height="2400" loading="lazy">
+              <img src="images/web/foto-4.jpg" alt="Deskripsi foto 4" width="1800" height="2400" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>Kereta lelah</strong> <span>Kalibata · Tahun 2024</span></figcaption>
           </figure>
 
           <figure>
             <div class="photo" data-label="Foto 5">
-              <img src="images/web/foto-5.jpg" alt="Deskripsi foto 5" width="1800" height="1200" loading="lazy">
+              <img src="images/web/foto-5.jpg" alt="Deskripsi foto 5" width="1800" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>Selamat datang 25</strong> <span>Universitas Pancasila · Tahun 2025</span></figcaption>
           </figure>
 
           <figure class="is-wide">
             <div class="photo" data-label="Foto 6">
-              <img src="images/web/foto-6.jpg" alt="Deskripsi foto 6" width="1800" height="780" loading="lazy">
+              <img src="images/web/foto-6.jpg" alt="Deskripsi foto 6" width="1800" height="780" loading="lazy" decoding="async">
             </div>
             <figcaption><strong>?????</strong> <span>Jembatan Karet · Tahun 2026</span></figcaption>
           </figure>
@@ -418,7 +470,7 @@
         <div class="projects">
           <article class="card">
             <div class="card-thumb" data-label="Thumbnail 1">
-              <img src="images/proyek-1.png" alt="Tampilan proyek Cerita Coffee" width="1366" height="726" loading="lazy">
+              <img src="images/web/proyek-1.webp" alt="Tampilan proyek Cerita Coffee" width="1366" height="726" loading="lazy" decoding="async">
             </div>
             <div class="card-info">
               <p class="card-meta">Aplikasi web · PHP &amp; MySQL</p>
@@ -448,7 +500,7 @@
 
           <article class="card">
             <div class="card-thumb" data-label="Thumbnail 2">
-              <img src="images/proyek-2.png" alt="Tampilan Website Company Profile" width="1366" height="768" loading="lazy">
+              <img src="images/web/proyek-2.webp" alt="Tampilan Website Company Profile" width="1366" height="768" loading="lazy" decoding="async">
             </div>
             <div class="card-info">
               <p class="card-meta">Website · HTML &amp; CSS</p>
@@ -464,7 +516,7 @@
 
           <article class="card">
             <div class="card-thumb" data-label="Thumbnail 3">
-              <img src="images/proyek-3.png" alt="Tampilan proyek peta SMA Jakarta Selatan" width="1366" height="768" loading="lazy">
+              <img src="images/web/proyek-3.webp" alt="Tampilan proyek peta SMA Jakarta Selatan" width="1366" height="768" loading="lazy" decoding="async">
             </div>
             <div class="card-info">
               <p class="card-meta">Pemetaan geografis · HTML</p>
@@ -480,7 +532,7 @@
 
           <article class="card">
             <div class="card-thumb" data-label="Thumbnail 4">
-              <img src="images/proyek-4.png" alt="Tampilan Website iseng Valentine" width="1366" height="716" loading="lazy">
+              <img src="images/web/proyek-4.webp" alt="Tampilan Website iseng Valentine" width="1366" height="716" loading="lazy" decoding="async">
             </div>
             <div class="card-info">
               <p class="card-meta">Website · HTML, CSS &amp; JS</p>
@@ -520,7 +572,12 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
-    <p class="footer-sign" aria-hidden="true">Yast</p>
+    <p class="footer-sign" aria-hidden="true">
+      <svg class="sign" viewBox="-50 -730 1950 1360">
+        <mask id="sign-footer" class="sign-mask" maskUnits="userSpaceOnUse" x="-50" y="-730" width="1950" height="1360"><use href="#sign-pen-1"/><use href="#sign-pen-2"/><use href="#sign-pen-3"/><use href="#sign-pen-4"/><use href="#sign-pen-5"/><use href="#sign-pen-6"/></mask>
+        <g mask="url(#sign-footer)"><use href="#sign-ink"/></g>
+      </svg>
+    </p>
     <div class="container footer-row">
       <p>&copy; <span id="tahun"></span>, Riast Dwi Sanditya from Universitas Pancasila</p>
       <p class="credit">Ikon oleh <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Flaticon Uicons</a></p>
@@ -531,7 +588,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true">
     <div class="lightbox-window">
       <figure class="lightbox-content">
-        <img id="lightbox-img" alt="">
+        <div class="lightbox-photo"><img id="lightbox-img" alt=""></div>
         <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <button class="lightbox-close" id="lightbox-close" type="button"><i class="fi fi-sr-cross-small" aria-hidden="true"></i> Tutup</button>
@@ -542,9 +599,9 @@
   <a href="#beranda" class="to-top" id="to-top" aria-label="Kembali ke atas"><i class="fi fi-sr-arrow-small-up" aria-hidden="true"></i></a>
 
   <!-- library animasi: GSAP + ScrollTrigger (animasi scroll), Lenis (scroll halus) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="vendor/lenis-1.1.13.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

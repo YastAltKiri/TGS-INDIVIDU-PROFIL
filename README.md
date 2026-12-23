@@ -18,9 +18,12 @@ Situs ini statis: hanya HTML, CSS, dan JavaScript, tanpa *framework* dan tanpa p
 
 ## Fitur
 
-- **Minigame blackjack pembuka.** Pengunjung bermain satu ronde blackjack sebelum masuk ke biodata. Kartu berbunyi saat dibagikan, dan ada tombol **Lewati** bagi yang ingin langsung masuk.
-- **Pet kucing.** Seekor kucing hitam kecil ikut berpindah ke section yang sedang dibaca dan melakukan kegiatan berbeda di tiap section: tidur, duduk, bermain, berjalan, memotret, mengetik, dan melambai. Kalau kucingnya ditekan (klik, Enter, atau Spasi), ia mengeong atau mendengkur.
-- **Animasi scroll.** Scroll halus, galeri horizontal, dan kartu proyek yang menumpuk. Gayanya terinspirasi dari landonorris.com.
+- **Salam pembuka dari maskot.** Kucing mengintip dari samping, melompat ke tengah layar untuk menyapa, lalu turun dan pindah ke atas foto profil. Ada tombol **Lewati** bagi yang ingin langsung masuk.
+- **Pet kucing.** Seekor kucing hitam kecil berkaki putih dengan mata biru dan hijau ikut berpindah ke section yang sedang dibaca dan melakukan kegiatan berbeda di tiap section: tidur, duduk, bermain, berjalan, memotret, mengetik, dan melambai. Kalau kucingnya ditekan (klik, Enter, atau Spasi), ia mengeong atau mendengkur.
+- **Efek foto-kode.** Kursor atau jari di foto profil, juga di foto galeri yang diperbesar, membuka versi foto yang tersusun dari huruf kode. Di latarnya, ikon coding beterbangan.
+- **Animasi scroll.** Section bergeser masuk dari samping, judul muncul dengan efek glitch, scroll halus, galeri horizontal, dan kartu proyek yang menumpuk. Gayanya terinspirasi dari landonorris.com.
+- **Jendela kereta.** Di section Perjalanan, pemandangan bergeser dari Samarinda ke Jakarta, dari pagi sampai malam, mengikuti cerita yang sedang dibaca.
+- **Loading antar section.** Berpindah ke section yang jauh lewat menu menampilkan layar loading ala video game: dua panel menutup dari kiri dan kanan, lalu terbuka di section tujuan.
 - **Responsif.** Tata letak menyesuaikan HP, tablet, dan desktop, termasuk menu khusus untuk HP.
 - **Aksesibel.** Semua bisa dipakai dengan keyboard. Animasi dimatikan bila pengguna memilih *reduce motion* di perangkatnya, dan halaman tetap berfungsi walau library animasi gagal dimuat.
 
@@ -33,17 +36,20 @@ Situs ini statis: hanya HTML, CSS, dan JavaScript, tanpa *framework* dan tanpa p
 - Ikon: [Flaticon Uicons](https://www.flaticon.com/uicons)
 - Tes otomatis: Python + [Playwright](https://playwright.dev/python/)
 
-Semua library dimuat lewat CDN (jsDelivr), jadi tidak perlu menginstal apa pun untuk membuka situs.
+Library, font, dan ikon disimpan di folder proyek (`vendor/`, `fonts/`), jadi situs tidak bergantung pada server lain dan tidak perlu menginstal apa pun.
 
 ## Struktur folder
 
 ```
 index.html     seluruh halaman
 style.css      semua gaya, dikelompokkan per section
-script.js      semua interaksi: menu, animasi, blackjack, kucing, suara
+script.js      semua interaksi: menu, animasi, salam pembuka, kucing, suara
 images/        foto asli + foto profil + gambar proyek
-images/web/    versi foto yang sudah diperkecil (inilah yang dipakai halaman)
-sound/         suara kucing (cat-sound-1..9.mp3) dan suara kartu (card.mp3)
+images/web/    versi foto & gambar proyek yang sudah diperkecil (inilah yang dipakai halaman)
+images/perjalanan/  panorama jendela kereta (dibuat oleh tools/panorama.py)
+vendor/        GSAP, ScrollTrigger, Lenis
+fonts/         font & ikon (lisensi di LISENSI.txt)
+sound/         suara kucing (cat-sound-1..9.mp3)
 favicon.svg    ikon web berbentuk kepala kucing (+ versi PNG)
 info.md        catatan penjelasan cara kerja tiap fitur
 tests/         tes otomatis Playwright
@@ -62,8 +68,9 @@ pip install playwright
 playwright install chromium
 
 python tests/test_nav.py         # menu HP & desktop
-python tests/test_blackjack.py   # logika & alur minigame pembuka
+python tests/test_opening.py     # salam pembuka dari kucing
 python tests/test_cat.py         # pet kucing & suaranya
+python tests/test_motion.py      # animasi scroll, glitch, & efek foto-kode
 ```
 
 Setiap tes mencetak `SEMUA LULUS` bila tidak ada yang gagal.
@@ -71,5 +78,5 @@ Setiap tes mencetak `SEMUA LULUS` bila tidak ada yang gagal.
 ## Kredit
 
 - Suara kucing: diambil dari Pixabay, lalu dipotong dan disamakan kerasnya.
-- Kucing, ikon web, dan suara kartu: dibuat sendiri untuk situs ini.
+- Kucing, ikon web, dan panorama jendela kereta: dibuat sendiri untuk situs ini.
 - Foto: milik pribadi Riast Dwi Sanditya.

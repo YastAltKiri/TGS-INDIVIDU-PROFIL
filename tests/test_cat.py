@@ -38,8 +38,8 @@ with sync_playwright() as p:
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(URL, wait_until="networkidle")
-        pg.locator("#bj-skip").click()
-        pg.wait_for_timeout(1500)
+        pg.evaluate("void closeOpening()")  # aman juga kalau salam sudah selesai sendiri
+        pg.wait_for_timeout(3500)  # turun dari pembuka, lalu melompat ke atas foto
 
         s = cat_state(pg)
         check(s["parent"] == "hero-portrait" and s["act"] == "sleep", f"awal tidur di foto beranda {s}")

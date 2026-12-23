@@ -1,4 +1,62 @@
 /* =========================================================
+   FONT & IKON (file lokal di fonts/)
+   ========================================================= */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mrs Saint Delafield";
+  src: url("fonts/mrs-saint-delafield.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "uicons-solid";
+  src: url("fonts/uicons-solid.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "uicons-brands";
+  src: url("fonts/uicons-brands.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* font ikon hanya berisi ikon di bawah ini. Ikon baru: buat ulang fontnya (lihat info.md) */
+.fi::before {
+  font-family: "uicons-solid", "uicons-brands";
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.fi-sr-arrow-small-right::before { content: "\f19f"; }
+.fi-sr-arrow-small-up::before { content: "\f1a0"; }
+.fi-sr-arrow-up-right::before { content: "\f1b5"; }
+.fi-sr-bulb::before { content: "\f301"; }
+.fi-sr-camera::before { content: "\f345"; }
+.fi-sr-chalkboard-user::before { content: "\f394"; }
+.fi-sr-code-simple::before { content: "\f482"; }
+.fi-sr-cross-small::before { content: "\f4ec"; }
+.fi-sr-database::before { content: "\f51b"; }
+.fi-sr-envelope::before { content: "\f5d1"; }
+.fi-sr-graduation-cap::before { content: "\f704"; }
+.fi-sr-hand-wave::before { content: "\f760"; }
+.fi-sr-laptop-code::before { content: "\f85e"; }
+.fi-brands-github::before { content: "\f15d"; }
+.fi-brands-instagram::before { content: "\f16e"; }
+
+/* =========================================================
    VARIABEL & DASAR
    Palet pastel milik Yast, dipakai dengan gaya landonorris.com:
    latar gelap + satu warna "neon" (di sini: lilac), huruf raksasa.
@@ -14,6 +72,7 @@
   --accent: #5B3F9E;   /* aksen di atas latar terang */
   --ink: #2B2140;      /* teks di atas latar terang */
   --ink-deep: #1B1428; /* latar gelap utama (versi lebih pekat dari --ink) */
+  --fur: #0B0B0D;      /* bulu kucing: hitam */
 
   /* font */
   --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
@@ -27,6 +86,14 @@
   --radius: 1.25rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* ease-out eksponensial */
 }
+
+/* variabel yang berubah tiap frame saat scroll. inherits: false = perubahannya tidak ikut
+   dihitung ulang ke semua elemen di dalam section, jadi scroll tetap ringan */
+@property --corner { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --travel { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --line   { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --dim    { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --bg     { syntax: "<color>";  inherits: false; initial-value: transparent; }
 
 *,
 *::before,
@@ -53,6 +120,13 @@ body {
   background: var(--ink-deep);
   caret-color: var(--lilac-3);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* elemen yang sedang masuk dari samping / miring tidak melebarkan halaman (di HP lebar lebih = layar mengecil).
+   Jangan dipindah ke html: kunci scroll (overflow: hidden pada body saat menu / pembuka tampil) jadi tidak bekerja.
+   "clip" (bukan "hidden") supaya kartu sticky tetap menempel */
+main {
   overflow-x: clip;
 }
 
@@ -120,12 +194,20 @@ section {
   position: relative;
   margin-top: calc(var(--radius-slab) * -1);
   padding: var(--section-y) 0;
-  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  background: var(--bg);
+  /* bayangan pekat ke bawah: mengisi celah di sisi section berikutnya selama ia bergeser dari samping */
+  box-shadow: 0 45vh 0 var(--bg);
 }
 
-.slab-ink   { background: var(--ink-deep); color: var(--cream); }
-.slab-cream { background: var(--cream);    color: var(--ink); }
-.slab-lilac { background: var(--lilac-2);  color: var(--ink); }
+.slab-ink   { --bg: var(--ink-deep); --bar: var(--lilac-3); --split: var(--lilac-3); color: var(--cream); }
+.slab-cream { --bg: var(--cream);    --bar: var(--accent);  --split: var(--lilac-3); color: var(--ink); }
+.slab-lilac { --bg: var(--lilac-2);  --bar: var(--accent);  --split: var(--cream);   color: var(--ink); }
+
+/* --corner 0..1 dari script.js: sudut siku saat section baru masuk, perlahan membulat setelah tiba */
+.slab,
+.site-footer {
+  border-radius: calc(var(--radius-slab) * var(--corner, 1)) calc(var(--radius-slab) * var(--corner, 1)) 0 0;
+}
 
 .section-head {
   display: grid;
@@ -148,6 +230,36 @@ section {
 
 .slab-ink .section-desc {
   color: color-mix(in srgb, var(--cream) 78%, var(--ink-deep));
+}
+
+/* teks dibuka oleh balok warna per baris (lihat barReveal di script.js) */
+.bar-line {
+  display: block;
+  position: relative;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.bar-line > span {
+  display: inline-block;
+}
+
+.bar-line i {
+  position: absolute;
+  inset: -0.02em -0.1em;
+  background: var(--bar);
+}
+
+/* judul: pinggir warna yang terpisah pada balok & irisan teks (lihat glitch di script.js) */
+h2 .bar-line i {
+  box-shadow: -0.06em 0 currentColor, 0.06em 0 var(--split);
+}
+
+.glitch {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: -0.04em 0 var(--split), 0.04em 0 var(--accent);
 }
 
 /* chip (keahlian, topik) & tag (kartu proyek) */
@@ -230,7 +342,44 @@ section {
   line-height: 1;
   color: var(--lilac-3);
   text-decoration: none;
-  mix-blend-mode: difference;
+}
+
+/* setelah di-scroll, logo melayang di atas isi halaman: di belakangnya hanya ada bayangan dari pojok layar,
+   paling pekat di atas lalu memudar halus sampai 0 ke bawah (dan ke kanan, lewat mask) */
+.logo {
+  position: relative;
+  transition: translate 0.5s var(--ease-out);
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  left: calc(var(--pad-x) * -1);
+  width: calc(var(--pad-x) + 11rem);
+  height: 8.5rem;
+  z-index: -1;
+  pointer-events: none;
+  /* --s = warna bayangan; persentasenya mengikuti kurva halus supaya tidak ada garis batas */
+  --s: var(--ink-deep);
+  background: linear-gradient(
+    color-mix(in srgb, var(--s) 92%, transparent), color-mix(in srgb, var(--s) 88%, transparent) 20%,
+    color-mix(in srgb, var(--s) 74%, transparent) 38%, color-mix(in srgb, var(--s) 50%, transparent) 54%,
+    color-mix(in srgb, var(--s) 25%, transparent) 70%, color-mix(in srgb, var(--s) 8%, transparent) 85%, transparent);
+  mask-image: linear-gradient(to right, #000 45%, rgb(0 0 0 / 0.8) 58%, rgb(0 0 0 / 0.42) 73%, rgb(0 0 0 / 0.12) 88%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scrolled:not(.hide) .logo::before {
+  opacity: 1;
+}
+
+/* di HP header tidak ikut sembunyi, jadi logonya saja yang minggir saat scroll turun */
+@media (max-width: 899px) {
+  .site-header.hide .logo {
+    translate: 0 -200%;
+  }
 }
 
 /* menu berbentuk pil */
@@ -261,6 +410,30 @@ section {
 .nav a.active {
   color: var(--ink-deep);
   background: var(--lilac-3);
+}
+
+/* huruf menu bergulir saat hover/fokus: tiap huruf punya kembaran di bawahnya (text-shadow) */
+@media (min-width: 900px) {
+  .roll {
+    display: block;
+    overflow: hidden;
+    line-height: 1.6;
+  }
+
+  .roll .ch {
+    text-shadow: 0 1.6em 0 currentColor;
+    transition: transform 0.45s var(--ease-out);
+    transition-delay: calc(var(--i) * 18ms);
+  }
+
+  .nav a:is(:hover, :focus-visible) .ch {
+    transform: translateY(-1.6em);
+  }
+}
+
+/* satu huruf hasil pemecahan teks (splitChars di script.js) */
+.ch {
+  display: inline-block;
 }
 
 .nav-toggle {
@@ -308,13 +481,23 @@ section {
     border-radius: 0;
     clip-path: circle(0 at calc(100% - 3.5rem) 2.2rem);
     visibility: hidden;
-    transition: clip-path 0.7s var(--ease-out), visibility 0s 0.7s;
+    transition: clip-path 0.45s cubic-bezier(0.5, 0, 0.2, 1), visibility 0s 0.45s;
   }
 
   .nav.open {
-    clip-path: circle(150% at calc(100% - 3.5rem) 2.2rem);
+    clip-path: circle(142% at calc(100% - 3.5rem) 2.2rem);
     visibility: visible;
-    transition: clip-path 0.7s var(--ease-out);
+    transition: clip-path 0.85s cubic-bezier(0.6, 0, 0.25, 1);
+  }
+
+  /* tautan masuk bergantian setelah lingkaran melewatinya */
+  .nav.open a {
+    animation: menu-in 0.6s var(--ease-out) backwards;
+    animation-delay: calc(0.22s + var(--n, 0) * 0.06s);
+  }
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(0.7em) rotate(4deg); }
   }
 
   .nav a {
@@ -355,9 +538,77 @@ section {
      bawah: + radius slab, karena section berikutnya menimpa ke atas */
   padding: 6.5rem var(--pad-x) calc(3rem + var(--radius-slab));
   overflow: hidden;
+  background: var(--ink-deep);
+  isolation: isolate; /* .hero-icons (z-index -1) tetap di atas latar ini */
+}
+
+/* hiasan latar beranda: ikon -> lapisan hitam 40% -> cahaya ungu -> isi beranda.
+   cahaya ungu ditaruh DI ATAS lapisan hitam supaya tidak ikut redup */
+.hero-icons {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-icons::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(60rem 40rem at 85% 10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
-    var(--ink-deep);
+    /* memudar di ujung bawah, supaya tidak ada garis batas dengan latar halaman */
+    linear-gradient(rgb(0 0 0 / 0.4) 82%, transparent);
+}
+
+.hero-icons-defs { display: none; }
+
+.hero-icon {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: var(--ms);
+  font-size: var(--ms); /* jarak lompat glitch mengikuti ukuran ikon */
+  margin: calc(var(--ms) / -2);
+  line-height: 0;
+  color: var(--lilac-3);
+  opacity: var(--o);
+  --split: var(--cream);
+  transform: rotate(var(--r));
+}
+
+.hero-icon:not(.m) { display: none; }
+.hero-icon.cream { color: var(--cream); --split: var(--lilac-3); }
+.hero-icon > span { display: block; width: 100%; }
+
+.hero-icon svg {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-icons .solid { fill: currentColor; stroke: none; }
+
+/* gambar tidak punya text-shadow: pinggir warnanya memakai drop-shadow (hanya setengah detik, satu ikon) */
+.hero-icon .glitch {
+  filter: drop-shadow(-0.05em 0 var(--split)) drop-shadow(0.05em 0 var(--accent));
+}
+
+@media (min-width: 900px) {
+  .hero-icon,
+  .hero-icon:not(.m) {
+    display: block;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    font-size: var(--s);
+    margin: calc(var(--s) / -2);
+  }
 }
 
 .hello {
@@ -395,12 +646,15 @@ section {
   letter-spacing: -0.045em;
   text-transform: uppercase;
   color: var(--cream);
+  --split: var(--lilac-3);
   pointer-events: none;
 }
 
 .hero-name .line {
   display: block;
-  overflow: hidden;     /* untuk animasi huruf naik dari bawah */
+  white-space: nowrap;  /* huruf yang sudah dipecah tidak boleh patah baris di tengah nama */
+  position: relative;
+  clip-path: inset(0 -0.25em); /* untuk animasi huruf naik dari bawah; ke samping longgar untuk glitch */
   padding-bottom: 0.04em;
 }
 
@@ -412,6 +666,15 @@ section {
 .hero-name .line:nth-child(2) {
   padding-left: 0.9em;
   color: var(--lilac-3);
+  --split: var(--cream);
+}
+
+/* sedang terbang: posisi sepenuhnya diatur transform dari script.js (titik asal = pojok kiri atas beranda) */
+.hero-icon.hero-icon.is-flying { left: 0; top: 0; }
+
+/* beranda di luar layar: animasi kecilnya berhenti */
+.hero.is-off :is(.wave, .cursor) {
+  animation-play-state: paused;
 }
 
 /* foto profil: bentuk lengkung tinggi.
@@ -449,6 +712,16 @@ section {
   object-fit: cover;
 }
 
+/* kanvas efek foto <-> kode (dibuat script.js) */
+.avatar canvas,
+.lightbox-photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .signature {
   position: absolute;
   left: -18%;
@@ -459,6 +732,27 @@ section {
   color: var(--lilac-3);
   rotate: -10deg;
   pointer-events: none;
+}
+
+/* tanda tangan SVG; ukuran & posisinya sama persis dengan teks "Yast" berhuruf Mrs Saint Delafield */
+.sign {
+  display: inline-block;
+  vertical-align: top;
+  height: 1.36em;
+  width: 1.95em;
+  margin: -0.0865em -0.503em -0.2735em -0.05em;
+  overflow: visible;
+  fill: currentColor;
+}
+
+/* tarikan pena: garis tebal yang membuka bentuk huruf */
+.sign-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 88;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
 }
 
 /* layar kecil: tanda tangan disembunyikan supaya tidak menutupi nama */
@@ -815,6 +1109,7 @@ section {
   width: 2px;
   background: var(--ink);
   transform-origin: top;
+  --line: inherit;
   transform: scaleY(var(--line, 1));
 }
 
@@ -840,6 +1135,28 @@ section {
   background: var(--accent);
   border: 3px solid var(--lilac-2);
   border-radius: 50%;
+  box-shadow: 0 0 0 0 var(--accent);
+  transition: scale 0.5s var(--ease-out), background 0.3s, box-shadow 0.5s var(--ease-out);
+}
+
+/* .is-drawn dari script.js: titik & label menunggu dilewati garis, lalu menyala (.is-lit) */
+.timeline-label {
+  transition: opacity 0.5s, translate 0.7s var(--ease-out);
+}
+
+.is-drawn .timeline-item:not(.is-lit)::before {
+  scale: 0.6;
+  background: var(--lilac-3);
+}
+
+.is-drawn .timeline-item:not(.is-lit) .timeline-label {
+  opacity: 0.35;
+  translate: -0.75rem 0;
+}
+
+.is-drawn .timeline-item.is-lit::before {
+  scale: 1.25;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .timeline-label {
@@ -865,6 +1182,80 @@ section {
     grid-template-columns: 14rem 1fr;
     padding-left: 3rem;
   }
+}
+
+/* jendela kereta. Tiap lapisan lebih lebar dari jendelanya dan bergeser penuh saat --trip 0 -> 1:
+   lapisan yang lebih lebar bergeser lebih cepat, jadi terasa lebih dekat (parallax) */
+.trip {
+  --layer: 135%; /* tinggi lapisan dibanding jendela */
+  position: relative;
+  z-index: 2;
+  height: 11rem;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--lilac-1);
+  border: 0.5rem solid var(--ink-deep);
+  border-radius: 1.75rem;
+}
+
+.trip > * {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: var(--layer);
+  transform: translateX(calc(var(--trip, 0) * (100cqw - 100%)));
+  will-change: transform;
+}
+
+/* pagi -> sore -> malam */
+.trip > .trip-sky {
+  width: 500%;
+  background: linear-gradient(90deg, var(--cream) 6%, var(--lilac-1) 28%, var(--lilac-3) 48%, #7A5CC0 66%, var(--ink) 84%, var(--ink-deep));
+}
+
+/* pantulan kaca */
+.trip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 56%, rgb(255 255 255 / 0.13) 56% 68%, transparent 68% 72%, rgb(255 255 255 / 0.09) 72% 76%, transparent 76%);
+}
+
+/* .moves dari script.js: tanpa animasi, jendelanya diam & tidak perlu ikut menempel */
+@media (min-height: 500px) {
+  .trip.moves {
+    position: sticky;
+    top: 0.75rem;
+    box-shadow: 0 -0.5rem 0 0.5rem var(--lilac-2); /* teks yang lewat di belakang tidak mengintip di atas jendela */
+  }
+}
+
+@media (min-width: 1100px) {
+  .journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .trip,
+  .trip.moves {
+    --layer: 100%;
+    --h: min(36rem, 70svh);
+    order: 1;
+    top: calc(50svh - var(--h) / 2);
+    width: calc(var(--h) * 0.75);
+    height: var(--h);
+    margin: 0;
+    border-width: 0.9rem;
+    border-radius: 4.5rem;
+    box-shadow: 0 0 0 0.35rem var(--accent), 0 1.5rem 2.5rem -1rem color-mix(in srgb, var(--ink-deep) 55%, transparent);
+  }
+
+  .timeline-item { padding-bottom: 7rem; } /* perjalanan lebih panjang: tiap pemandangan sempat dinikmati */
 }
 
 /* =========================================================
@@ -900,6 +1291,17 @@ section {
   height: 100%;
   object-fit: cover;
   transition: scale 0.9s var(--ease-out), filter 0.9s var(--ease-out);
+}
+
+/* foto bergeser pelan di dalam bingkainya (parallax). script.js mengisi --drift -1..1.
+   memakai transform, jadi tidak bentrok dengan "scale" milik hover di bawah */
+.drift .photo img {
+  transform: translateY(calc(var(--drift, 0) * 5%)) scale(1.12);
+  will-change: transform;
+}
+
+.h-scroll .drift .photo img {
+  transform: translateX(calc(var(--drift, 0) * 5%)) scale(1.12);
 }
 
 .photo:hover img {
@@ -958,10 +1360,35 @@ figcaption span {
 /* layar lebar: galeri horizontal (diaktifkan oleh class .h-scroll dari script.js) */
 @media (min-width: 900px) {
   .gallery-section.h-scroll {
+    /* --travel 0..1 dari script.js: latar bergeser dari ink ke ungu tua */
+    --bg: color-mix(in srgb, #3C2A70 calc(var(--travel, 0) * 100%), var(--ink-deep));
     padding-bottom: 0;
   }
 
+  /* penunjuk foto ke berapa: angka + garis */
+  .gallery-count {
+    position: absolute;
+    left: max(var(--pad-x), (100vw - 1320px) / 2);
+    bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--lilac-3);
+  }
+
+  .gallery-count i {
+    width: 9rem;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(var(--lilac-3) 0 0) no-repeat left / calc(var(--travel, 0) * 100%) 100%,
+      color-mix(in srgb, var(--lilac-3) 28%, transparent);
+  }
+
   .h-scroll .gallery-pin {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1043,6 +1470,17 @@ figcaption span {
   transform-origin: center top;
 }
 
+/* kartu yang sudah tertumpuk meredup (--dim dari script.js); lapisan ini jauh lebih ringan daripada filter */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  --dim: inherit;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
 .card:nth-child(1) { --i: 0; }
 .card:nth-child(2) { --i: 1; background: var(--lilac-1); }
 .card:nth-child(3) { --i: 2; }
@@ -1094,8 +1532,14 @@ figcaption span {
 
 /* kartu menumpuk hanya jika layar cukup lebar & tinggi untuk satu kartu utuh */
 @media (min-width: 900px) and (min-height: 700px) {
+  /* semua kartu setinggi kartu tertinggi: kalau tidak, kartu paling tinggi lepas lebih dulu dan mengintip dari belakang */
+  .projects {
+    grid-auto-rows: 1fr;
+  }
+
   .card {
     position: sticky;
+    will-change: transform; /* disiapkan GPU sebelum masuk layar, supaya tidak tersendat saat "dibagikan" */
     top: calc(5.5rem + var(--i, 0) * 1.25rem);
   }
 }
@@ -1206,6 +1650,7 @@ figcaption span {
    KONTAK & FOOTER
    ========================================================= */
 .contact-title {
+  --split: var(--cream);
   font-size: clamp(3rem, 10vw, 8rem);
   line-height: 0.85;
   color: var(--lilac-3);
@@ -1275,7 +1720,6 @@ figcaption span {
   overflow: hidden;
   color: var(--ink-deep);
   background: var(--lilac-3);
-  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
 }
 
 /* tanda tangan raksasa selebar layar */
@@ -1295,7 +1739,7 @@ figcaption span {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding-top: 1.25rem;
+  padding: 1.25rem 3.5rem 0 0; /* kanan: tempat tombol ke atas, supaya tidak menutupi teks */
   font-size: 0.9rem;
   border-top: 1px solid color-mix(in srgb, var(--ink-deep) 35%, transparent);
 }
@@ -1315,8 +1759,7 @@ figcaption span {
   align-items: center;
   justify-content: center;
   padding: 1.25rem 1.25rem 4rem;
-  background: color-mix(in srgb, var(--ink-deep) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--ink-deep) 95%, transparent); /* tanpa blur: dihitung ulang tiap frame, efek foto jadi patah-patah */
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.4s var(--ease-out), visibility 0.4s;
@@ -1345,7 +1788,14 @@ figcaption span {
 .lightbox-content img {
   max-width: min(92vw, 1200px);
   max-height: 76vh;
+}
+
+/* seukuran fotonya; kanvas efek foto <-> kode menumpang di sini */
+.lightbox-photo {
+  position: relative;
+  width: fit-content;
   margin-inline: auto;
+  overflow: hidden;
   border-radius: var(--radius);
 }
 
@@ -1419,189 +1869,207 @@ figcaption span {
 }
 
 /* =========================================================
-   OPENING: MINIGAME BLACKJACK
+   GATE: loading saat berpindah ke section yang jauh
+   dua panel bertepi miring bertemu di tengah; lapisan lilac masuk lebih dulu, lapisan gelap menyusul.
+   di atas header (60) & kucing melompat (70), di bawah lightbox (80)
+   ========================================================= */
+.gate {
+  --slant: 8rem;
+  --ease-gate: cubic-bezier(0.7, 0, 0.2, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.75s; /* tetap terlihat sampai panel selesai terbuka */
+}
+
+.gate.closed { visibility: visible; transition-delay: 0s; }
+
+.gate-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(50% + var(--slant) / 2 + 3px); /* 3px: tidak ada celah di sambungan */
+  background: var(--lilac-3);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transform: translateX(-101%);
+  transition: transform 0.6s 0.1s var(--ease-gate);
+}
+
+.gate-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3px 0 0; /* sedikit lebih lebar: tidak menyisakan garis lilac di sambungan */
+  clip-path: inherit; /* tepinya ikut miring */
+  background: var(--ink-deep);
+  transform: translateX(-101%);
+  transition: transform 0.6s var(--ease-gate);
+}
+
+.gate-panel + .gate-panel {
+  inset: 0 0 0 auto;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.gate-panel + .gate-panel::before { inset: 0 0 0 -3px; }
+
+.gate-panel + .gate-panel,
+.gate-panel + .gate-panel::before { transform: translateX(101%); }
+
+/* begitu tertutup rapat, lapisan lilac ikut gelap supaya sambungannya tidak terlihat */
+.gate.closed .gate-panel {
+  background: var(--ink-deep);
+  transform: none;
+  transition: transform 0.45s var(--ease-gate), background-color 0s 0.57s;
+}
+.gate.closed .gate-panel::before { transform: none; transition: transform 0.45s 0.12s var(--ease-gate); }
+
+.gate-info {
+  --w: min(26rem, 72vw);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--cream);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gate.closed .gate-info { opacity: 1; transition: opacity 0.2s 0.42s; }
+
+.gate-name {
+  margin: 0 0 3.7rem; /* ruang untuk kepala kucing di atas bar */
+  font: 800 clamp(2.6rem, 11vw, 6rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* bar bersekat seperti di game; --p = 0..1 dari script.js */
+.gate-bar {
+  position: relative;
+  justify-self: center;
+  width: var(--w);
+  height: 1.1rem;
+  padding: 3px;
+  border: 2px solid var(--lilac-3);
+  border-radius: 0.3rem;
+}
+
+.gate-bar::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--lilac-3) 0 0.75rem, transparent 0.75rem 1rem);
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
+}
+
+/* kepala kucing menunggangi ujung bar */
+.gate-bar svg {
+  position: absolute;
+  bottom: calc(100% + 0.2rem);
+  left: -1.2rem;
+  width: 2.4rem;
+  overflow: visible;
+  filter: drop-shadow(1.2px 0 0 var(--lilac-3)) drop-shadow(-1.2px 0 0 var(--lilac-3)) drop-shadow(0 -1.2px 0 var(--lilac-3));
+  translate: calc(var(--p, 0) * var(--w)) 0;
+}
+
+.gate.closed .gate-bar svg { animation: gate-hop 0.3s ease-in-out infinite alternate; }
+
+@keyframes gate-hop {
+  from { transform: rotate(-5deg); }
+  to   { transform: translateY(-0.35rem) rotate(5deg); }
+}
+
+.gate-label {
+  margin: 0.9rem 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--lilac-3);
+}
+
+/* =========================================================
+   OPENING: SALAM DARI KUCING
    lapisan layar penuh di atas semuanya; saat selesai, class .closing
-   membuat lapisan "tergulung" ke atas (clip-path) lalu disembunyikan.
+   membuat lapisan turun menyusul kucing (clip-path) lalu disembunyikan.
    ========================================================= */
 .opening {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
   padding: 1.5rem var(--pad-x);
-  overflow-y: auto;
+  overflow: hidden;
   color: var(--cream);
   background:
     radial-gradient(50rem 32rem at 50% 0%, color-mix(in srgb, var(--accent) 50%, transparent), transparent 70%),
     var(--ink-deep);
   clip-path: inset(0 0 0 0);
-  transition: clip-path 1s var(--ease-out);
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
+/* fokus awal ada di lapisan ini supaya salamnya dibacakan pembaca layar; tidak perlu cincin */
+.opening:focus { outline: none; }
+
 .opening.closing {
-  clip-path: inset(0 0 100% 0);
+  clip-path: inset(100% 0 0 0);
   pointer-events: none;
 }
 
-.opening[hidden] {
-  display: none;
-}
+.opening[hidden] { display: none; }
 
-.opening-inner {
-  width: min(34rem, 100%);
-  text-align: center;
-}
-
-.opening-title {
-  font-size: clamp(2.4rem, 8vw, 4rem);
-  text-transform: uppercase;
-}
-
-.opening-desc {
-  max-width: 28rem;
-  margin: 1rem auto 0;
-  color: color-mix(in srgb, var(--cream) 78%, var(--ink-deep));
-}
-
-/* meja: bidang lilac transparan dengan garis lengkung seperti meja kasino */
-.bj-table {
-  display: grid;
-  gap: 1.25rem;
-  margin: clamp(1.5rem, 4vh, 2.5rem) 0 1rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: color-mix(in srgb, var(--lilac-3) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lilac-3) 35%, transparent);
-  border-radius: 999px 999px var(--radius) var(--radius) / 6rem 6rem var(--radius) var(--radius);
-}
-
-.bj-label {
-  margin: 0 0 0.6rem;
-  font-weight: 700;
-}
-
-.bj-score {
-  display: inline-block;
-  min-width: 2.2rem;
-  margin-left: 0.35rem;
-  padding: 0.05rem 0.55rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-deep);
-  background: var(--lilac-3);
-  border-radius: 999px;
-}
-
-.bj-score:empty {
-  visibility: hidden;
-}
-
-.bj-cards {
-  display: flex;
-  justify-content: center;
-  min-height: 6.3rem; /* tinggi 1 kartu, supaya meja tidak melompat */
-}
-
-/* kartu remi digambar dengan CSS */
-.pcard {
+/* balon bicara, tumbuh dari ekornya di atas kepala kucing */
+.opening-bubble {
   position: relative;
-  flex: none;
-  width: 4.5rem;
-  aspect-ratio: 5 / 7;
-  margin-left: -1.1rem; /* kartu saling bertumpuk sedikit */
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.6rem 1.1rem;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
   color: var(--ink);
   background: var(--cream);
-  border-radius: 0.6rem;
-  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55);
-  animation: deal 0.55s var(--ease-out) backwards;
+  border-radius: var(--radius);
+  transform-origin: 50% calc(100% + 1rem);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.2s, scale 0.25s var(--ease-out);
 }
 
-.pcard:first-child {
-  margin-left: 0;
-}
-
-.pcard.red {
-  color: var(--accent);
-}
-
-.pcard-rank {
+.opening-bubble::after {
+  content: "";
   position: absolute;
-  top: 0.35rem;
-  left: 0.45rem;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: 1.8rem;
+  height: 1rem;
+  translate: -50% 0;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
-.pcard-suit {
+.opening.is-greeting .opening-bubble {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 0.2s, 0.6s;
+}
+
+.opening-skip {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding-top: 0.6rem;
-  font-size: 1.9rem;
-  line-height: 1;
-}
-
-/* punggung kartu (kartu bandar yang masih tertutup) */
-.pcard.back {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--accent) 35%, transparent) 6px 8px),
-    var(--lilac-3);
-  border: 3px solid var(--cream);
-}
-
-.pcard.flip {
-  animation: flip 0.5s var(--ease-out);
-}
-
-@keyframes deal {
-  from { opacity: 0; transform: translateY(-2.5rem) rotate(-8deg); }
-}
-
-@keyframes flip {
-  from { transform: rotateY(90deg); }
-}
-
-.bj-result {
-  min-height: 1.4em;
-  margin: 0 0 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 4vw, 1.75rem);
-  font-weight: 800;
-  color: var(--lilac-3);
-}
-
-.bj-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.bj-actions .btn {
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.bj-actions .btn:disabled {
-  opacity: 0.4;
-  cursor: default;
-  translate: none;
-}
-
-.btn-outline:is(button) {
-  background: transparent;
-}
-
-.bj-skip {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 1.5rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem;
   font: 600 0.95rem var(--font-body);
+  white-space: nowrap;
   color: color-mix(in srgb, var(--cream) 75%, var(--ink-deep));
   background: none;
   border: 0;
@@ -1610,17 +2078,8 @@ figcaption span {
   cursor: pointer;
 }
 
-.bj-skip:hover {
-  color: var(--lilac-3);
-}
-
-.bj-skip i {
-  line-height: 1;
-}
-
-@media (max-height: 640px) {
-  .opening-desc { display: none; }
-}
+.opening-skip:hover { color: var(--lilac-3); }
+.opening-skip i { line-height: 1; }
 
 /* =========================================================
    PET KUCING (dipindah antar section oleh script.js)
@@ -1640,6 +2099,8 @@ figcaption span {
 
 /* hanya badan kucing yang bisa ditekan (bersuara); area kosong di sekitarnya tetap tembus klik */
 .cat .pose { pointer-events: visiblePainted; cursor: pointer; }
+/* bidang tak terlihat yang mengisi celah antara punggung & telinga saat tidur: menekan di sela itu tetap kena kucing */
+.cat-hit { fill: none; pointer-events: visible; }
 /* cincin fokus dua warna (ink + cream): terlihat di latar gelap, cream, maupun lilac */
 .cat:focus-visible {
   outline: 2px solid var(--cream);
@@ -1650,8 +2111,15 @@ figcaption span {
 .cat .sound-waves { opacity: 0; fill: none; stroke: var(--ink-deep); stroke-width: 2.4; stroke-linecap: round; }
 
 /* sedang melompat: dipindah ke <body> (posisi diisi script.js), di atas konten & header,
-   di bawah lightbox (80) dan minigame (90) */
+   di bawah lightbox (80) dan pembuka (90) */
 .cat.is-flying { z-index: 70; }
+
+/* pembuka: besar, di tengah layar */
+.opening > .cat {
+  position: relative;
+  bottom: auto;
+  width: clamp(150px, 30vmin, 250px);
+}
 
 /* beranda: meringkuk di puncak lengkungan foto */
 .hero-portrait > .cat {
@@ -1670,29 +2138,28 @@ figcaption span {
 
 .cat svg * { transform-box: fill-box; }
 
-/* kucing di luar layar: semua animasi berhenti (hemat CPU/baterai) */
-.cat.is-off svg,
-.cat.is-off svg * { animation-play-state: paused; }
-
-/* gaya kucing hitam chibi: siluet ink pekat, detail wajah cream.
+/* gaya kucing hitam chibi: siluet hitam, ujung kaki putih, detail wajah cream.
    garis tepi lilac (4 bayangan tanpa blur = outline) supaya tetap terlihat di latar ink gelap */
 .cat svg {
+  transition: scale 0.12s linear; /* berbalik arah */
   filter:
     drop-shadow(1.6px 0 0 var(--lilac-3)) drop-shadow(-1.6px 0 0 var(--lilac-3))
     drop-shadow(0 1.6px 0 var(--lilac-3)) drop-shadow(0 -1.6px 0 var(--lilac-3));
 }
 
-.cat-sil       { fill: var(--ink-deep); }
-.cat-tail      { fill: none; stroke: var(--ink-deep); stroke-width: 7; stroke-linecap: round; }
-.cat-eye-w,
+.cat-sil       { fill: var(--fur); }
+.cat-sock      { fill: #fff; stroke: var(--fur); stroke-width: 0.9; }
+.cat-tail      { fill: none; stroke: var(--fur); stroke-width: 7; stroke-linecap: round; }
+.cat-eye-l     { fill: #79C2FF; } /* mata kiri biru, kanan hijau (permintaan pemilik) */
+.cat-eye-r     { fill: #8FE3A0; }
 .cat-glint,
 .cat-nose      { fill: var(--cream); }
-.cat-pupil     { fill: var(--ink-deep); }
-.cat-mouth,
-.cat-gap       { fill: none; stroke: var(--cream); stroke-width: 1.4; stroke-linecap: round; }
+.cat-pupil     { fill: var(--fur); }
+.cat-mouth     { fill: none; stroke: var(--cream); stroke-width: 1.4; stroke-linecap: round; }
 .cat-closed    { fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; }
 .cat-whisker   { fill: none; stroke: var(--cream); stroke-width: 1; stroke-linecap: round; opacity: 0.8; }
-.cat-limb      { fill: none; stroke: var(--ink-deep); stroke-width: 8.5; stroke-linecap: round; }
+.cat-limb      { fill: none; stroke: var(--fur); stroke-width: 8.5; stroke-linecap: round; }
+.cat-limb-sock { stroke: #fff; }
 .cat-cam       { fill: var(--lilac-3); stroke: var(--ink-deep); stroke-width: 2; }
 .cat-lens      { fill: var(--ink-deep); stroke: var(--cream); stroke-width: 1.8; }
 .cat-flash     { fill: var(--cream); opacity: 0; }
@@ -1708,56 +2175,112 @@ figcaption span {
   fill: var(--ink-deep); /* huruf gelap + garis tepi lilac dari filter, sama seperti kucingnya */
 }
 
-/* pose yang tampil */
-.cat .pose,
+/* pose yang tampil. pose lama tidak langsung hilang: ia merunduk & memudar sementara pose baru bangun */
+.cat .pose {
+  --run: paused;
+  visibility: hidden;
+  opacity: 0;
+  scale: 1.06 0.72;
+  transform-box: view-box;
+  transform-origin: 60px 86px;
+  transition: opacity 0.07s 0.03s, scale 0.32s var(--ease-out), translate 0.32s var(--ease-out), visibility 0s 0.1s;
+}
+/* kepala pose berdiri ada di kanan, pose duduk di tengah: keduanya digeser supaya kepalanya bertemu */
+.cat .pose-stand { translate: -16px 0; }
+.cat .pose-sit   { translate: 16px 0; }
 .cat .prop,
 .cat .ball { display: none; }
 .cat[data-act="sleep"] .pose-sleep,
 .cat:is([data-act="sit"], [data-act="photo"], [data-act="code"], [data-act="wave"]) .pose-sit,
+.cat:is([data-act="walk"], [data-act="play"], [data-act="jump"]) .pose-stand {
+  --run: running;
+  visibility: visible;
+  opacity: 1;
+  scale: 1 1;
+  translate: 0 0;
+  transition: opacity 0.05s, scale 0.32s var(--ease-out), translate 0.32s var(--ease-out), visibility 0s;
+}
 .cat[data-act="photo"] .prop-photo,
 .cat[data-act="code"] .prop-code,
 .cat[data-act="wave"] .prop-wave,
-.cat:is([data-act="walk"], [data-act="play"], [data-act="jump"]) .pose-stand,
 .cat[data-act="play"] .ball { display: inline; }
+.cat :is(.prop-photo, .prop-code) { animation: cat-prop 0.4s var(--ease-out); }
 
-/* tidur: bernapas + z z z naik */
+@keyframes cat-prop { from { opacity: 0; translate: 0 6px; } }
+
+/* hemat CPU/baterai: pose yang tersembunyi & kucing di luar layar tidak dianimasikan */
+.cat.is-off .pose { --run: paused; }
+.cat .pose * { animation-play-state: var(--run) !important; }
+.cat.is-off svg { animation-play-state: paused !important; }
+
+/* tidur & duduk: bernapas (kepala ikut terangkat) + z z z naik saat tidur */
 .cat .breathe { transform-origin: 50% 100%; animation: cat-breathe 3.2s ease-in-out infinite; }
+.cat .lift { animation: cat-lift 3.2s ease-in-out infinite; }
 .cat .zzz text { opacity: 0; animation: cat-z 3s ease-out infinite; }
 .cat .zzz text:nth-child(2) { animation-delay: 1s; }
 .cat .zzz text:nth-child(3) { animation-delay: 2s; }
 
-@keyframes cat-breathe { 50% { scale: 1.015 1.05; } }
+@keyframes cat-breathe { 50% { scale: 1.015 1.045; } }
+@keyframes cat-lift { 50% { translate: 0 -1.4px; } }
 @keyframes cat-z {
   0%   { opacity: 0; translate: 0 0;        scale: 0.6; }
   20%  { opacity: 1; }
   100% { opacity: 0; translate: 12px -26px; scale: 1.1; }
 }
 
-/* duduk & berdiri: ekor bergoyang, mata berkedip, sesekali menoleh */
-.cat .tail { transform-origin: 100% 100%; animation: cat-swish 2.4s ease-in-out infinite alternate; }
-.cat .eyes { transform-origin: center; animation: cat-blink 4.5s infinite; }
+/* ekor dua ruas: pangkal mengayun, ujungnya menyusul terlambat seperempat ayunan (follow-through).
+   titik putar ujung = sambungan kedua ruas */
+.cat .tail { transform-origin: 100% 100%; animation: cat-swish 3.2s ease-in-out infinite; }
+.cat .tail-tip { transform-box: view-box; animation: cat-flick 3.2s ease-in-out -2.4s infinite; }
+.pose-sleep .tail-tip { transform-origin: 21px 66px; }
+.pose-sit .tail-tip   { transform-origin: 30px 66px; }
+.pose-stand .tail-tip { transform-origin: 22px 34px; }
+.cat .pose-sleep .tail { animation-name: none; }
+.cat[data-act="walk"] :is(.tail, .tail-tip) { animation-duration: 1.6s; }
+.cat[data-act="walk"] .tail-tip { animation-delay: -1.2s; }
+
+@keyframes cat-swish { 0%, 100% { rotate: -6deg; } 50% { rotate: 8deg; } }
+@keyframes cat-flick { 0%, 100% { rotate: -13deg; } 50% { rotate: 16deg; } }
+
+/* kedipan tidak teratur (sekali, lalu dobel), sesekali menoleh, telinga berkedut */
+.cat .eyes { transform-origin: center; animation: cat-blink 6.7s infinite; }
 .cat .head { transform-origin: 50% 90%; }
 .cat[data-act="sit"] .head { animation: cat-look 7s ease-in-out infinite; }
+/* titik putar = pangkal telinga. tanpa ".cat" di depan: telinga dipakai lewat <use>, salinannya tidak kena selector induk */
+.cat-ear { transform-box: view-box; transform-origin: 71px 28px; animation: cat-ear 8.3s ease-in-out infinite; animation-play-state: var(--run, paused); }
+.cat-ear-r { transform-origin: 93px 28px; animation-duration: 5.9s; }
 
-@keyframes cat-swish { from { rotate: -6deg; } to { rotate: 8deg; } }
-@keyframes cat-blink { 0%, 92%, 97%, 100% { scale: 1 1; } 94.5% { scale: 1 0.1; } }
-@keyframes cat-look  { 0%, 60%, 100% { rotate: 0deg; } 66%, 82% { rotate: -9deg; } }
+@keyframes cat-blink {
+  0%, 38%, 41.5%, 86%, 89%, 90.5%, 93.5%, 100% { scale: 1 1; }
+  39.5%, 87.4%, 92% { scale: 1 0.08; }
+}
+@keyframes cat-look { 0%, 52%, 100% { rotate: 0deg; } 60%, 80% { rotate: -9deg; } }
+@keyframes cat-ear  { 0%, 90%, 100% { rotate: 0deg; } 92% { rotate: 11deg; } 94% { rotate: -3deg; } 96% { rotate: 7deg; } }
 
-/* jalan: kaki bergantian, kepala mengangguk, mondar-mandir dengan jeda saat berbalik */
-.cat .leg { transform-origin: 50% 0; }
-.cat[data-act="walk"] .leg  { animation: cat-step 0.45s ease-in-out infinite alternate; }
-.cat[data-act="walk"] .leg-b { animation-direction: alternate-reverse; }
-.cat[data-act="walk"] .head { animation: cat-bob 0.45s ease-in-out infinite alternate; }
-.cat[data-act="walk"] svg   { animation: cat-walk 11s ease-in-out infinite; }
+/* jalan: tiap kaki menapak (mundur rata bersama lantai) 60% waktu, lalu terangkat & melangkah maju.
+   --fase di HTML menggeser tiap kaki 1/4 langkah, seperti kucing sungguhan */
+.cat .leg { transform-origin: 50% 4.25px; } /* pusat lengkung pangkal kaki, jauh di dalam badan */
+.cat[data-act="walk"] .leg  { animation: cat-step 0.8s linear infinite; animation-delay: calc(var(--fase) * -0.8s); }
+.cat[data-act="walk"] .bob  { animation: cat-bob 0.4s ease-in-out infinite; }
+.cat[data-act="walk"] .head { animation: cat-nod 0.8s ease-in-out -0.15s infinite; }
+.cat[data-act="walk"] svg   { animation: cat-walk 11s cubic-bezier(0.4, 0.1, 0.6, 0.9) infinite; }
 
-@keyframes cat-step { from { rotate: -18deg; } to { rotate: 18deg; } }
-@keyframes cat-bob  { to { translate: 0 1.4px; } }
+/* mengintip di pembuka: tempatnya digeser script.js, jadi tanpa mondar-mandir */
+.opening > .cat[data-act="walk"] svg { animation: none; }
+
+@keyframes cat-step {
+  0%   { rotate: -21deg; translate: 0 0; }
+  60%  { rotate: 21deg;  translate: 0 0; animation-timing-function: ease-in-out; }
+  80%  { rotate: 4deg;   translate: 0 -2.6px; animation-timing-function: ease-in-out; }
+  100% { rotate: -21deg; translate: 0 0; }
+}
+@keyframes cat-bob  { 50% { translate: 0 -1.3px; } }
 @keyframes cat-walk {
-  0%   { translate: 0 0;     scale: -1 1; }
-  42%  { translate: -9rem 0; scale: -1 1; }
-  50%  { translate: -9rem 0; scale: 1 1; }
-  92%  { translate: 0 0;     scale: 1 1; }
-  100% { translate: 0 0;     scale: -1 1; }
+  0%   { translate: 0 0;     scale: 1 1; }
+  3%   { translate: 0 0;     scale: -1 1; }
+  46%  { translate: -9rem 0; scale: -1 1; }
+  49%  { translate: -9rem 0; scale: 1 1; }
+  97%, 100% { translate: 0 0; scale: 1 1; }
 }
 
 /* main bola: kaki depan menepuk, kepala ikut miring, bola benang menggelinding lalu memantul balik */
@@ -1765,7 +2288,7 @@ figcaption span {
 .cat[data-act="play"] .head { animation: cat-tilt 1.4s ease-in-out infinite; }
 .cat[data-act="play"] .ball { transform-origin: center; animation: cat-ball 1.4s ease-in-out infinite; }
 
-@keyframes cat-bat  { 0%, 40%, 100% { rotate: 0deg; } 55% { rotate: -50deg; } }
+@keyframes cat-bat  { 0%, 34%, 100% { rotate: 0deg; translate: 0 0; } 42% { rotate: 14deg; translate: 0 0; } 55% { rotate: -66deg; translate: 9px 0; } }
 @keyframes cat-tilt { 0%, 40%, 100% { rotate: 0deg; } 55%, 70% { rotate: 7deg; } }
 @keyframes cat-ball {
   0%, 55% { translate: 0 0;      rotate: 0deg; }
@@ -1798,12 +2321,10 @@ figcaption span {
 .cat[data-act="wave"] .arm-wave { transform-origin: 0% 100%; animation: cat-wave 0.9s ease-in-out infinite alternate; }
 .cat[data-act="wave"] .head     { animation: cat-tilt-hi 1.8s ease-in-out infinite alternate; }
 
-@keyframes cat-wave    { from { rotate: -12deg; } to { rotate: 18deg; } }
+@keyframes cat-wave    { from { rotate: -2deg; } to { rotate: 26deg; } }
 @keyframes cat-tilt-hi { to { rotate: 6deg; } }
 
-/* melompat: kaki depan menjulur ke depan, kaki belakang ke belakang */
-.cat[data-act="jump"] .leg-front { rotate: -35deg; }
-.cat[data-act="jump"] .leg-back  { rotate: 30deg; }
+/* melompat: gerak kaki, ekor & kepala selama di udara diatur moveCat di script.js */
 .cat.face-left svg { scale: -1 1; }
 
 /* kurangi animasi bila pengguna memintanya */
@@ -1812,8 +2333,10 @@ figcaption span {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

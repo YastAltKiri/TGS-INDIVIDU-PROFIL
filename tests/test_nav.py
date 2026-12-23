@@ -34,7 +34,7 @@ def open_page(b, w, h, **kw):
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))
     pg.goto(URL, wait_until="networkidle")
     pg.wait_for_timeout(500)
-    pg.locator("#bj-skip").click()  # lewati minigame blackjack pembuka
+    pg.evaluate("void closeOpening()")  # aman juga kalau salam sudah selesai sendiri
     pg.wait_for_timeout(1500)
     return pg
 
