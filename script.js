@@ -354,6 +354,22 @@ if (!reduceMotion) {
   followPointer(hero, avatar, revealAt);
 }
 
+// kontak: tombol salin email (hanya jika browser mengizinkan akses papan klip)
+if (navigator.clipboard) {
+  const copy = Object.assign(document.createElement("button"), { type: "button", className: "copy", textContent: "Salin email" });
+  copy.setAttribute("aria-live", "polite");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("riastdwisanditya@gmail.com");
+      copy.textContent = "Email tersalin";
+    } catch {
+      copy.textContent = "Gagal menyalin"; // izin ditolak browser
+    }
+    setTimeout(() => (copy.textContent = "Salin email"), 2000);
+  });
+  document.querySelector(".contact-email").append(copy);
+}
+
 // =========================================================
 // SAAT SCROLL: bar progres, header sembunyi/muncul, tombol ke atas
 // =========================================================
@@ -663,13 +679,36 @@ if (motionOn) {
   rise(".contact-list li", ".contact-list", 0.1);
   rise(".topic-line", ".topic-line");
 
-  // keahlian: ikon berputar masuk, judul & isi datang dari samping
-  gsap.utils.toArray(".skill-row").forEach((row) =>
-    gsap.timeline({ defaults: { ease, duration: 1 }, scrollTrigger: { trigger: row, start: "top 88%" } })
-      .from(row.querySelector(".skill-icon"), { scale: 0, rotate: -140 })
-      .from(row.querySelector("h3"), { opacity: 0, x: -50 }, 0.08)
-      .from(row.querySelector(".skill-body"), { opacity: 0, x: 50 }, 0.16)
-  );
+  // keahlian: studio menyalakan pos yang sedang dibaca & kameranya bergeser ke sana.
+  // layar lebar: berganti mengikuti posisi studio di layar; HP: mengikuti daftar di bawahnya. Mouse boleh memilih sendiri
+  const studio = document.getElementById("studio");
+  const stations = [...studio.querySelectorAll(".station")];
+  const skills = gsap.utils.toArray(".skill-row");
+  const STUDIO = [0.14, 0.41, 0.63, 0.87]; // titik tengah tiap pos (0..1 dari lebar gambar)
+  let reading = 0;    // pos menurut scroll
+  let picked = -1;    // pos yang sedang ditunjuk mouse
+  const lightUp = () => {
+    const on = picked < 0 ? reading : picked;
+    [stations, skills].forEach((list) => list.forEach((el, k) => el.classList.toggle("on", k === on)));
+    studio.style.setProperty("--cx", STUDIO[on]);
+  };
+  studio.classList.add("live");
+  lightUp();
+  [stations, skills].forEach((list) => list.forEach((el, k) => {
+    el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { picked = k; lightUp(); } });
+    el.addEventListener("pointerleave", () => { picked = -1; lightUp(); });
+  }));
+  ScrollTrigger.create({ trigger: studio, start: "top bottom", endTrigger: ".skill-list", end: "bottom top", toggleClass: { targets: studio, className: "seen" } });
+  ScrollTrigger.create({
+    trigger: studio, start: "top 60%", endTrigger: ".skill-list", end: () => (innerWidth < 900 ? "bottom 60%" : "bottom 85%"), invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      const line = window.scrollY + innerHeight * 0.68; // HP: keahlian yang judulnya sudah lewat garis ini
+      const k = innerWidth < 900 ? skills.findLastIndex((row) => pageTop(row) < line) : Math.floor(self.progress * 3.999);
+      if (k === reading || k < 0) return;
+      reading = k;
+      lightUp();
+    },
+  });
 
   // perjalanan: garis "tergambar" mengikuti scroll; titik & label menyala saat dilewati ujung garis
   const timeline = document.querySelector(".timeline");
@@ -760,6 +799,8 @@ if (motionOn) {
       onEnter: () => {
         const side = i % 2 ? 1 : -1;
         gsap.from(card, { x: 90 * side, y: 180, rotate: 9 * side, duration: 1.1, ease });
+        gsap.fromTo(card.querySelector(".laptop"), { "--lid": 0 }, { "--lid": 1, duration: 1.5, delay: 0.35, ease: "power3.out" });
+        gsap.from(card.querySelector(".phone"), { yPercent: 60, opacity: 0, duration: 1.1, delay: 0.75, ease });
       },
     })
   );

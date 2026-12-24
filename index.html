@@ -295,6 +295,86 @@
           <p class="section-desc">Hal-hal yang biasa gua kerjakan dan alat yang gua pakai.</p>
         </div>
 
+        <!-- STUDIO: satu ruangan, empat pos keahlian. script.js menyalakan pos yang sedang dibaca (.on) & menggeser "kamera".
+             Urutan .station = urutan .skill-row; letak kameranya (--cx) ada di STUDIO di script.js -->
+        <div class="studio" id="studio" aria-hidden="true">
+          <svg viewBox="0 0 1600 620">
+            <rect width="1600" height="620" fill="#33275A"/>
+            <path d="M0 520h1600v100H0z" fill="#231A3B"/><path d="M0 508h1600v12H0z" fill="#46367A"/>
+            <ellipse cx="1010" cy="566" rx="250" ry="24" fill="#3B2C68"/>
+            <!-- jendela malam: bulan & Monas -->
+            <rect x="712" y="96" width="112" height="196" rx="56" fill="#1B1428"/><circle cx="786" cy="146" r="17" fill="#FFF3DA"/>
+            <path d="M720 262h22v-26h16v26h6l3-70 3-14 3 14 3 70h8v-18h16v18h16c-6 16-24 28-48 28s-42-12-48-28z" fill="#5B3F9E"/><circle cx="770" cy="176" r="4" fill="#FFF3DA"/>
+            <rect x="712" y="96" width="112" height="196" rx="56" fill="none" stroke="#7A5CC0" stroke-width="8"/>
+            <!-- tanaman & alas tidur kucing -->
+            <path d="M462 470c-34-18-44-62-36-92 24 14 36 44 36 74 2-40 14-76 44-92 8 40-8 84-36 104z" fill="#7A5CC0"/><path d="M440 466h52l-7 54h-38z" fill="#DFCCFB"/>
+            <ellipse cx="846" cy="566" rx="62" ry="17" fill="#7A5CC0"/><ellipse cx="846" cy="560" rx="44" ry="10" fill="#DFCCFB"/>
+
+            <!-- 1. web & frontend: halaman tersusun balok demi balok -->
+            <g class="station">
+              <path class="beam" d="M206 0h48l170 520H36z"/>
+              <path d="M196 0h68l12 26h-92z" fill="#7A5CC0"/>
+              <path d="M72 414h16v106H72zM372 414h16v106h-16z" fill="#7A5CC0"/><rect x="52" y="400" width="356" height="16" rx="5" fill="#BEADFA"/>
+              <path d="M214 366h32v26h30v8h-92v-8h30z" fill="#8F78D6"/><rect x="92" y="184" width="276" height="188" rx="12" fill="#1B1428"/>
+              <rect x="102" y="194" width="256" height="168" rx="5" fill="#FFF3DA"/><path d="M102 212h256v-13a5 5 0 0 0-5-5H107a5 5 0 0 0-5 5z" fill="#BEADFA"/>
+              <circle cx="113" cy="203" r="3" fill="#5B3F9E"/><circle cx="123" cy="203" r="3" fill="#5B3F9E"/><circle cx="133" cy="203" r="3" fill="#5B3F9E"/>
+              <rect class="block" style="--n:0" x="112" y="222" width="112" height="16" rx="3" fill="#2B2140"/>
+              <rect class="block" style="--n:1" x="112" y="246" width="88" height="7" rx="3" fill="#8F78D6"/>
+              <rect class="block" style="--n:2" x="112" y="264" width="54" height="16" rx="8" fill="#5B3F9E"/>
+              <rect class="block" style="--n:3" x="242" y="222" width="106" height="62" rx="5" fill="#BEADFA"/>
+              <rect class="block" style="--n:4" x="112" y="298" width="72" height="52" rx="5" fill="#DFCCFB"/>
+              <rect class="block" style="--n:5" x="194" y="298" width="72" height="52" rx="5" fill="#D0BFFF"/>
+              <rect class="block" style="--n:6" x="276" y="298" width="72" height="52" rx="5" fill="#BEADFA"/>
+              <path class="pointer" d="M0 0 20 9 11 12 7 21z" fill="#0B0B0D" stroke="#FFF3DA" stroke-width="2"/>
+              <rect x="120" y="390" width="78" height="10" rx="4" fill="#5B3F9E"/><path d="M330 372h30l-4 28h-22z" fill="#FFF3DA"/><path d="M332 382h26l-2.5 18h-21z" fill="#E9A66B"/><path d="m348 384 7-28" stroke="#5B3F9E" stroke-width="4"/>
+            </g>
+
+            <!-- 2. backend & basis data: baris data naik dari tabung ke server, lalu lewat kabel ke layar web -->
+            <g class="station">
+              <path class="beam" d="M632 0h48l150 520H490z"/>
+              <path d="M622 0h68l12 26h-92z" fill="#7A5CC0"/>
+              <path d="M388 504c40 26 90 26 152 6" fill="none" stroke="#7A5CC0" stroke-width="6"/>
+              <path class="data" d="M540 510c-62 20-112 20-152-6" fill="none" stroke="#8FE3A0" stroke-width="6" stroke-linecap="round" pathLength="100"/>
+              <rect x="540" y="222" width="150" height="298" rx="10" fill="#1B1428"/><rect x="552" y="236" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 249h26M640 257h26M640 265h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:5" cx="566" cy="257" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:1" cx="579" cy="257" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:4" cx="592" cy="257" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:0" cx="605" cy="257" r="3.6" fill="#8FE3A0"/><rect x="552" y="287" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 300h26M640 308h26M640 316h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:0" cx="566" cy="308" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:3" cx="579" cy="308" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:6" cx="592" cy="308" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:2" cx="605" cy="308" r="3.6" fill="#8FE3A0"/><rect x="552" y="338" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 351h26M640 359h26M640 367h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:2" cx="566" cy="359" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:5" cx="579" cy="359" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:1" cx="592" cy="359" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:4" cx="605" cy="359" r="3.6" fill="#8FE3A0"/><rect x="552" y="389" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 402h26M640 410h26M640 418h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:4" cx="566" cy="410" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:0" cx="579" cy="410" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:3" cx="592" cy="410" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:6" cx="605" cy="410" r="3.6" fill="#8FE3A0"/><rect x="552" y="440" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 453h26M640 461h26M640 469h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:6" cx="566" cy="461" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:2" cx="579" cy="461" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:5" cx="592" cy="461" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:1" cx="605" cy="461" r="3.6" fill="#8FE3A0"/><rect x="552" y="491" width="126" height="42" rx="5" fill="#4A3488"/><path d="M640 504h26M640 512h26M640 520h26" stroke="#2B2140" stroke-width="3"/><circle class="led" style="--n:1" cx="566" cy="512" r="3.6" fill="#8FE3A0"/><circle class="led" style="--n:4" cx="579" cy="512" r="3.6" fill="#79C2FF"/><circle class="led" style="--n:0" cx="592" cy="512" r="3.6" fill="#FFF3DA"/><circle class="led" style="--n:3" cx="605" cy="512" r="3.6" fill="#8FE3A0"/>
+              <path d="M716 484v26c0 7 18 13 41 13s41-6 41-13v-26z" fill="#BEADFA"/><path d="M716 500v10c0 7 18 13 41 13s41-6 41-13v-10c0 7-18 13-41 13s-41-6-41-13z" fill="#8F78D6"/><ellipse cx="757" cy="484" rx="41" ry="13" fill="#DFCCFB"/><path d="M716 446v26c0 7 18 13 41 13s41-6 41-13v-26z" fill="#BEADFA"/><path d="M716 462v10c0 7 18 13 41 13s41-6 41-13v-10c0 7-18 13-41 13s-41-6-41-13z" fill="#8F78D6"/><ellipse cx="757" cy="446" rx="41" ry="13" fill="#DFCCFB"/><path d="M716 408v26c0 7 18 13 41 13s41-6 41-13v-26z" fill="#BEADFA"/><path d="M716 424v10c0 7 18 13 41 13s41-6 41-13v-10c0 7-18 13-41 13s-41-6-41-13z" fill="#8F78D6"/><ellipse cx="757" cy="408" rx="41" ry="13" fill="#DFCCFB"/>
+              <g fill="#FFF3DA"><rect class="row" style="--n:0" x="734" y="384" width="46" height="9" rx="3"/><rect class="row" style="--n:1" x="734" y="384" width="46" height="9" rx="3"/><rect class="row" style="--n:2" x="734" y="384" width="46" height="9" rx="3"/></g>
+            </g>
+
+            <!-- 3. pemrograman: diagram kelas tergambar di papan, kode diketik di laptop -->
+            <g class="station">
+              <path class="beam" d="M986 0h48l170 520H816z"/>
+              <path d="M976 0h68l12 26h-92z" fill="#7A5CC0"/>
+              <rect x="868" y="112" width="284" height="196" rx="8" fill="#BEADFA"/><rect x="878" y="122" width="264" height="176" rx="3" fill="#FFF3DA"/>
+              <g fill="#DFCCFB" stroke="#5B3F9E" stroke-width="3.5"><path d="M966 134h88v52h-88zM896 232h88v52h-88zM1036 232h88v52h-88z"/></g>
+              <path d="M966 134h88v17h-88zM896 232h88v17h-88zM1036 232h88v17h-88z" fill="#5B3F9E"/>
+              <path d="M976 162h52M976 173h36M906 260h52M906 271h36M1046 260h52M1046 271h36" stroke="#8F78D6" stroke-width="4"/>
+              <path class="uml" pathLength="1" d="M940 232v-22h70v-20" fill="none" stroke="#2B2140" stroke-width="3.5"/><path class="uml" pathLength="1" d="M1080 232v-22h-70v-20" fill="none" stroke="#2B2140" stroke-width="3.5"/>
+              <path d="M864 440h16v80h-16zM1140 440h16v80h-16z" fill="#7A5CC0"/><rect x="844" y="426" width="332" height="16" rx="5" fill="#BEADFA"/>
+              <rect x="930" y="322" width="160" height="100" rx="8" fill="#8F78D6"/><rect x="938" y="330" width="144" height="86" rx="3" fill="#1B1428"/><path d="M914 420h192l-6 7H920z" fill="#DFCCFB"/>
+              <g fill="none" stroke-width="5" stroke-linecap="round"><path class="code" style="--n:0" pathLength="1" d="M950 346h54" stroke="#BEADFA"/><path class="code" style="--n:1" pathLength="1" d="M962 360h78" stroke="#8FE3A0"/><path class="code" style="--n:2" pathLength="1" d="M962 374h42" stroke="#79C2FF"/><path class="code" style="--n:3" pathLength="1" d="M962 388h92" stroke="#FFF3DA"/><path class="code" style="--n:4" pathLength="1" d="M950 402h26" stroke="#BEADFA"/></g>
+              <g fill="none" stroke="#FFF3DA" stroke-width="4" stroke-linecap="round"><path class="steam" style="--n:0" d="M1126 388c-7-9 7-14 0-24"/><path class="steam" style="--n:1" d="M1142 388c-7-9 7-14 0-24"/></g>
+              <path d="M1104 398h60c0 16-10 28-20 28h-20c-10 0-20-12-20-28z" fill="#FFF3DA"/><path d="M1104 398h60l-1 6h-58z" fill="#E9C46A"/><path d="m1146 398 24-30M1152 398l26-26" stroke="#7A5CC0" stroke-width="4"/>
+              <path d="M860 426v-44h12v44zM876 426v-36h10v36zM890 426v-50h12v50z" fill="#7A5CC0"/>
+            </g>
+
+            <!-- 4. fotografi: kamera menjepret, hasilnya dijemur di tali -->
+            <g class="station">
+              <path class="beam" d="M1366 0h48l170 520h-388z"/>
+              <path d="M1356 0h68l12 26h-92z" fill="#7A5CC0"/>
+              <path d="M1206 120q180 44 372 0" fill="none" stroke="#BEADFA" stroke-width="3"/>
+              <g class="hung" style="--n:0;transform-origin:1259px 130px"><rect x="1228" y="130" width="62" height="74" rx="3" fill="#FFF3DA"/><rect x="1234" y="136" width="50" height="48" fill="#7A5CC0"/><path d="m1234 178 16-22 12 14 8-8 14 22v-6z" fill="#DFCCFB"/><path d="M1234 184v-8l16-20 12 14 8-8 14 18v4z" fill="#DFCCFB"/><circle cx="1272" cy="148" r="5" fill="#FFF3DA"/><rect x="1255" y="122" width="8" height="16" rx="2" fill="#BEADFA"/></g>
+              <g class="hung" style="--n:1;transform-origin:1353px 141px"><rect x="1322" y="141" width="62" height="74" rx="3" fill="#FFF3DA"/><rect x="1328" y="147" width="50" height="48" fill="#7A5CC0"/><path d="M1328 195v-14h8v-16h10v16h6v-26h10v26h16v14z" fill="#BEADFA"/><rect x="1349" y="133" width="8" height="16" rx="2" fill="#BEADFA"/></g>
+              <g class="hung" style="--n:2;transform-origin:1447px 141px"><rect x="1416" y="141" width="62" height="74" rx="3" fill="#FFF3DA"/><rect x="1422" y="147" width="50" height="48" fill="#7A5CC0"/><path d="M1434 195v-16l-3-16 11 7h10l11-7-3 16v16z" fill="#0B0B0D"/><circle cx="1442" cy="177" r="2.5" fill="#79C2FF"/><circle cx="1452" cy="177" r="2.5" fill="#8FE3A0"/><rect x="1443" y="133" width="8" height="16" rx="2" fill="#BEADFA"/></g>
+              <g class="hung" style="--n:3;transform-origin:1541px 129px"><rect x="1510" y="129" width="62" height="74" rx="3" fill="#FFF3DA"/><rect x="1516" y="135" width="50" height="48" fill="#7A5CC0"/><path d="M1516 183v-12h50v12z" fill="#DFCCFB"/><rect x="1524" y="151" width="34" height="24" rx="6" fill="#FFF3DA"/><path d="M1529 157h10v8h-10zM1543 157h10v8h-10z" fill="#5B3F9E"/><rect x="1537" y="121" width="8" height="16" rx="2" fill="#BEADFA"/></g>
+              <path d="M1392 392 1342 520M1392 392l50 128M1392 392v128" stroke="#8F78D6" stroke-width="9" stroke-linecap="round"/><rect x="1376" y="380" width="32" height="18" rx="4" fill="#BEADFA"/>
+              <path d="M1540 380v140M1540 508l-24 12M1540 508l24 12" stroke="#8F78D6" stroke-width="7" stroke-linecap="round"/><path d="m1486 280 88-22v132l-88-22z" fill="#5B3F9E"/><path d="M1476 274h12v100h-12z" fill="#FFF3DA"/>
+              <rect x="1326" y="298" width="132" height="84" rx="12" fill="#0B0B0D" stroke="#BEADFA" stroke-width="4"/><path d="M1362 298l8-18h44l8 18z" fill="#0B0B0D" stroke="#BEADFA" stroke-width="4"/>
+              <g class="lens"><circle cx="1392" cy="341" r="33" fill="#5B3F9E" stroke="#BEADFA" stroke-width="4"/><circle cx="1392" cy="341" r="20" fill="#1B1428"/><circle cx="1385" cy="333" r="6" fill="#DFCCFB"/></g>
+              <circle cx="1440" cy="313" r="4.5" fill="#8FE3A0"/><circle class="flash" cx="1392" cy="288" r="120" fill="#FFF3DA"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="skill-list">
           <article class="skill-row">
             <div class="skill-icon"><i class="fi fi-sr-code-simple" aria-hidden="true"></i></div>
@@ -469,8 +549,9 @@
 
         <div class="projects">
           <article class="card">
-            <div class="card-thumb" data-label="Thumbnail 1">
-              <img src="images/web/proyek-1.webp" alt="Tampilan proyek Cerita Coffee" width="1366" height="726" loading="lazy" decoding="async">
+            <div class="card-thumb">
+              <div class="laptop" data-label="Thumbnail 1"><img src="images/web/proyek-1.webp" alt="Tampilan proyek Cerita Coffee" width="1366" height="726" loading="lazy" decoding="async"></div>
+              <div class="phone" data-label="HP 1"><img src="images/web/proyek-1-hp.webp" alt="Tampilan proyek Cerita Coffee di HP" width="390" height="844" loading="lazy" decoding="async"></div>
             </div>
             <div class="card-info">
               <p class="card-meta">Aplikasi web · PHP &amp; MySQL</p>
@@ -499,8 +580,9 @@
           </article>
 
           <article class="card">
-            <div class="card-thumb" data-label="Thumbnail 2">
-              <img src="images/web/proyek-2.webp" alt="Tampilan Website Company Profile" width="1366" height="768" loading="lazy" decoding="async">
+            <div class="card-thumb">
+              <div class="laptop" data-label="Thumbnail 2"><img src="images/web/proyek-2.webp" alt="Tampilan Website Company Profile" width="1366" height="768" loading="lazy" decoding="async"></div>
+              <div class="phone" data-label="HP 2"><img src="images/web/proyek-2-hp.webp" alt="Tampilan Website Company Profile di HP" width="390" height="844" loading="lazy" decoding="async"></div>
             </div>
             <div class="card-info">
               <p class="card-meta">Website · HTML &amp; CSS</p>
@@ -515,8 +597,9 @@
           </article>
 
           <article class="card">
-            <div class="card-thumb" data-label="Thumbnail 3">
-              <img src="images/web/proyek-3.webp" alt="Tampilan proyek peta SMA Jakarta Selatan" width="1366" height="768" loading="lazy" decoding="async">
+            <div class="card-thumb">
+              <div class="laptop" data-label="Thumbnail 3"><img src="images/web/proyek-3.webp" alt="Tampilan proyek peta SMA Jakarta Selatan" width="1366" height="768" loading="lazy" decoding="async"></div>
+              <div class="phone" data-label="HP 3"><img src="images/web/proyek-3-hp.webp" alt="Tampilan proyek peta SMA Jakarta Selatan di HP" width="390" height="844" loading="lazy" decoding="async"></div>
             </div>
             <div class="card-info">
               <p class="card-meta">Pemetaan geografis · HTML</p>
@@ -530,9 +613,10 @@
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-thumb" data-label="Thumbnail 4">
-              <img src="images/web/proyek-4.webp" alt="Tampilan Website iseng Valentine" width="1366" height="716" loading="lazy" decoding="async">
+          <!-- <article class="card">
+            <div class="card-thumb">
+              <div class="laptop" data-label="Thumbnail 4"><img src="images/web/proyek-4.webp" alt="Tampilan Website iseng Valentine" width="1366" height="768" loading="lazy" decoding="async"></div>
+              <div class="phone" data-label="HP 4"><img src="images/web/proyek-4-hp.webp" alt="Tampilan Website iseng Valentine di HP" width="390" height="844" loading="lazy" decoding="async"></div>
             </div>
             <div class="card-info">
               <p class="card-meta">Website · HTML, CSS &amp; JS</p>
@@ -544,7 +628,7 @@
                 <a href="https://github.com/YastMaou/Valentine2026" target="_blank" rel="noopener">Repo <i class="fi fi-sr-arrow-up-right" aria-hidden="true"></i></a>
               </div>
             </div>
-          </article>
+          </article> -->
         </div>
       </div>
     </section>
@@ -556,7 +640,7 @@
         <p class="section-desc">Punya ide proyek, ingin berdiskusi soal pemrograman, atau sekadar menyapa? Hubungi gua lewat salah satu kanal di bawah.</p>
 
         <ul class="contact-list">
-          <li><a href="mailto:riastdwisanditya@gmail.com"><i class="fi fi-sr-envelope" aria-hidden="true"></i> <span>RiastDwiSanditya@gmail.com</span> <i class="fi fi-sr-arrow-up-right arrow" aria-hidden="true"></i></a></li>
+          <li class="contact-email"><a href="mailto:riastdwisanditya@gmail.com">RiastDwiSanditya@gmail.com</a></li>
           <li><a href="https://github.com/YastAltKiri" target="_blank" rel="noopener"><i class="fi fi-brands-github" aria-hidden="true"></i> <span>GitHub</span> <i class="fi fi-sr-arrow-up-right arrow" aria-hidden="true"></i></a></li>
           <li><a href="https://instagram.com/Riast__" target="_blank" rel="noopener"><i class="fi fi-brands-instagram" aria-hidden="true"></i> <span>Instagram</span> <i class="fi fi-sr-arrow-up-right arrow" aria-hidden="true"></i></a></li>
         </ul>

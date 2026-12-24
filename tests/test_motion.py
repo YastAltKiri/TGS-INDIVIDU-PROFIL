@@ -139,6 +139,44 @@ with sync_playwright() as p:
         check(not pg.errors, f"tanpa error JS {pg.errors}")
         pg.close()
 
+    print("\n[studio Keahlian, laptop proyek, email]")
+    on = """() => ['.station', '.skill-row'].map((s) => [...document.querySelectorAll(s)].map((e) => +e.classList.contains('on')).join(''))"""
+    for w, h in [(1440, 900), (900, 800), (390, 844)]:
+        pg = open_page(b, w, h)
+        pg.wait_for_timeout(2000)
+        seen = []
+        for y in range(0, 1500, 50):  # turun pelan dari studio mulai terlihat sampai lewat
+            pg.evaluate("(y) => lenis.scrollTo(pageTop(studio) - innerHeight * 0.7 + y, { immediate: true })", y)
+            pg.wait_for_timeout(40)
+            now = pg.evaluate(on)
+            if now not in seen: seen.append(now)
+        want = [[s, s] for s in ("1000", "0100", "0010", "0001")]
+        check(seen == want, f"{w}px: pos & keahlian menyala berurutan bersama {seen}")
+        if w == 1440:
+            pg.evaluate("lenis.scrollTo(pageTop(studio) - 100, { immediate: true })"); pg.wait_for_timeout(1500)
+            pg.locator(".skill-row").nth(1).hover(); pg.wait_for_timeout(100)
+            check(pg.evaluate(on) == want[1], "mouse memilih keahlian: posnya menyala")
+            pg.mouse.move(5, 5); pg.wait_for_timeout(100)
+            check(pg.evaluate(on) != want[1], "mouse pergi: kembali mengikuti scroll")
+        pg.evaluate("lenis.scrollTo(pageTop(document.querySelector('.card')) - 100, { immediate: true })"); pg.wait_for_timeout(2600)
+        check(pg.evaluate("document.querySelector('.laptop').style.getPropertyValue('--lid')") == "1", f"{w}px: laptop terbuka penuh")
+        pair = pg.evaluate("""() => { const [l, h] = ['.laptop', '.phone'].map((s) => document.querySelector(s).getBoundingClientRect()), c = document.querySelector('.card-thumb').getBoundingClientRect();
+            const t = getComputedStyle(document.querySelector('.card-thumb')), base = parseFloat(t.gridTemplateRows.split(' ')[1]);
+            return Math.abs(h.bottom - base - l.bottom) < 2 && h.left > l.right && h.right < c.right && h.top > c.top && h.bottom < c.bottom && [...document.querySelectorAll('.card-thumb img')].length === 8 && document.querySelector('.phone img').naturalWidth === 390; }""")
+        check(pair, f"{w}px: HP berdiri di samping laptop, di dalam kartunya")
+        fit = pg.evaluate("""() => { const a = document.querySelector('.contact-email a'), r = document.createRange();
+            r.selectNodeContents(a); return r.getBoundingClientRect().width / a.clientWidth; }""")
+        check(0.88 < fit <= 1, f"{w}px: email memenuhi satu baris tanpa meluber ({fit:.2f})")
+        check(not pg.errors, f"tanpa error JS {pg.errors}")
+        pg.close()
+    ctx = b.new_context(permissions=["clipboard-read", "clipboard-write"])
+    pg = ctx.new_page()
+    pg.goto(URL); pg.evaluate("void closeOpening()"); pg.wait_for_timeout(1500)
+    pg.locator(".copy").click()
+    pg.wait_for_function("document.querySelector('.copy').textContent === 'Email tersalin'", timeout=3000)
+    check(pg.evaluate("navigator.clipboard.readText()") == "riastdwisanditya@gmail.com", "tombol salin mengisi papan klip")
+    ctx.close()
+
     print("\n[loading antar section yang jauh]")
     for w, h in [(1440, 900), (390, 844)]:
         pg = open_page(b, w, h)
@@ -153,7 +191,9 @@ with sync_playwright() as p:
             pg.wait_for_timeout(800)
             mid = pg.evaluate("""() => { const [a, z] = [...document.querySelectorAll('.gate-panel')].map((e) => e.getBoundingClientRect());
                 return { tertutup: a.left <= 0 && z.right >= innerWidth && a.right >= z.left, nama: document.querySelector('.gate-name').textContent }; }""")
-            pg.mouse.wheel(0, 600)  # tidak boleh memutus perjalanan
+            # dikirim dari dalam halaman: roda sungguhan bisa baru diproses setelah panel terbuka jika komputernya sibuk
+            blocked = pg.evaluate("!document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 600, bubbles: true, cancelable: true }))")
+            check(blocked, f"{w}px: roda mouse tidak memutus perjalanan")
             check(mid == {"tertutup": True, "nama": sid}, f"{w}px: layar tertutup dari dua sisi {mid}")
             pg.wait_for_function(f"!{closed}", timeout=3000)
             top = pg.evaluate("(id) => Math.round(document.getElementById(id).getBoundingClientRect().top)", sid)

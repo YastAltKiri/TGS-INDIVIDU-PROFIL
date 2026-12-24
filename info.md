@@ -94,9 +94,13 @@ gsap.from(words, { opacity: 0.15, stagger: 0.1, scrollTrigger: { scrub: true, ..
 
 `stagger` = jeda antar kata. Dengan `scrub`, kata-kata menyala mengikuti scroll, dan meredup lagi saat scroll naik.
 
-## 7. Keahlian: baris dengan hover "naik"
+## 7. Keahlian: studio bergambar
 
-Setiap `.skill-row` punya `::before` berwarna lilac dengan `clip-path: inset(100% 0 0 0)` (tersembunyi). Saat hover jadi `inset(0)`, sehingga warna terlihat naik dari bawah. Warna teks ikut berubah lewat `transition`.
+- Gambar studionya SVG langsung di `index.html` (`#studio`), berisi empat `.station`. Urutannya sama dengan urutan `.skill-row`.
+- `script.js` memberi kelas `.on` ke pos yang sedang dibaca: mengikuti scroll, atau mouse jika sebuah keahlian ditunjuk.
+- "Kamera" hanyalah `transform` pada SVG. `--cx` = titik tengah pos (angka di `STUDIO`), `--zoom` = seberapa dekat. `clamp()` menahan gambar supaya tidak lepas dari bingkai.
+- Gerakan kecil (balok halaman, lampu server, kode, kilat kamera) murni CSS dan hanya berjalan di pos yang menyala.
+- Di HP studio menempel di atas selama daftar keahlian dibaca.
 
 ## 8. Timeline yang tergambar
 
@@ -113,11 +117,14 @@ Klik foto → **lightbox** (sama seperti versi lama, sekarang juga menghentikan 
 
 ## 10. Kartu proyek yang menumpuk
 
+- Tangkapan layar tampil di dalam laptop (`.laptop`). Layarnya membuka saat kartu datang: `--lid` 0 (tertutup) sampai 1 (terbuka) menjadi `rotateX`.
+- Di sampingnya ada HP (`.phone`) berisi tampilan responsif. Gambar baru: screenshot 1366×768 → `images/web/proyek-N.webp`, dan 390×844 → `images/web/proyek-N-hp.webp`.
 Murni CSS: `.card { position: sticky; top: calc(5.5rem + var(--i) * 1.25rem); }`. Setiap kartu menempel sedikit lebih rendah dari kartu sebelumnya, jadi terlihat bertumpuk. GSAP menambahkan efek: kartu baru masuk sedikit miring seperti dibagikan dari dek kartu, sementara kartu lama mengecil dan sedikit gelap.
 Hanya aktif di layar ≥900px dengan tinggi ≥700px. Di layar kecil kartu lebih tinggi dari layar, jadi kalau menempel isinya akan tertutup.
 
 ## 11. Kontak & footer
 
+- Email selebar layar memakai satuan `cqw` (persen lebar kotaknya). Jika alamatnya diganti, sesuaikan `font-size` di `.contact-email a` dan alamat di tombol salin (`script.js`).
 - Link kontak berupa baris besar. Saat hover, panah berputar 45° dan teks bergeser masuk.
 - Footer: tanda tangan "Yast" raksasa (font Mrs Saint Delafield) yang ditulis seperti goresan pena saat footer terlihat (`writeSign()`).
 
